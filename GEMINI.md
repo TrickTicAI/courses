@@ -1,0 +1,3 @@
+# TrickTic Courses
+
+@AGENTS.md

@@ -1,0 +1,42 @@
+{
+  "title": "קורסים",
+  "description": "קורסים אונליין",
+  "frame": {
+    "account": "החשבון שלך",
+    "profile": "פרופיל",
+    "admin": "ניהול בית הספר",
+    "notFoundTitle": "העמוד לא נמצא",
+    "notFoundText": "כדאי לבדוק את הכתובת או לחזור לדף הבית של בית הספר.",
+    "switchToDark": "מעבר לערכת נושא כהה",
+    "switchToLight": "מעבר לערכת נושא בהירה",
+    "signIn": "כניסה",
+    "register": "יצירת חשבון",
+    "registerShort": "הרשמה",
+    "signOut": "יציאה",
+    "signOutFailed": "לא הצלחנו להוציא אותך מהחשבון. אפשר לנסות שוב.",
+    "languageName": "עברית",
+    "viewSite": "לאתר",
+    "about": "מידע",
+    "rights": "© {year} {name}",
+    "madeWith": "נבנה עם TrickTic Courses",
+    "forbiddenTitle": "החלק הזה מיועד לצוות בית הספר",
+    "forbiddenText": "לחשבון שלך אין גישה לדף הזה.",
+    "backHome": "לדף הבית",
+    "navContent": "תוכן",
+    "navPeople": "קהל",
+    "navSales": "מכירות",
+    "navSchool": "בית הספר",
+    "navAdvanced": "מתקדם",
+    "unreadNotifications": "{label}, {count, plural, one {{shown} שלא נקראה} other {{shown} שלא נקראו}}",
+    "bellLatest": "התראות אחרונות",
+    "bellSeeAll": "לכל ההתראות",
+    "bellEmpty": "אין עדיין התראות.",
+    "bellFailed": "לא הצלחנו לטעון את ההתראות."
+  },
+  "home": {
+    "welcome": "ברוכים הבאים ל־{name}",
+    "text": "לומדים בקצב שלך, בשפה שלך.",
+    "signedIn": "מחובר/ת בתור {name}",
+    "explore": "לאן ממשיכים"
+  }
+}

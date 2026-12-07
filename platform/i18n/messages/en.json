@@ -1,0 +1,42 @@
+{
+  "title": "Courses",
+  "description": "Online courses",
+  "frame": {
+    "account": "Your account",
+    "profile": "Profile",
+    "admin": "Manage the school",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "Check the address or return to the school homepage.",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme",
+    "signIn": "Sign in",
+    "register": "Create an account",
+    "registerShort": "Sign up",
+    "signOut": "Sign out",
+    "signOutFailed": "You could not be signed out. Try again.",
+    "languageName": "English",
+    "viewSite": "View the site",
+    "about": "About",
+    "rights": "© {year} {name}",
+    "madeWith": "Made with TrickTic Courses",
+    "forbiddenTitle": "This part is for the school's team",
+    "forbiddenText": "Your account does not have access to this page.",
+    "backHome": "Back to the home page",
+    "navContent": "Content",
+    "navPeople": "Audience",
+    "navSales": "Sales",
+    "navSchool": "School",
+    "navAdvanced": "Advanced",
+    "unreadNotifications": "{label}, {count, plural, one {{shown} unread} other {{shown} unread}}",
+    "bellLatest": "Latest notifications",
+    "bellSeeAll": "See all notifications",
+    "bellEmpty": "No notifications yet.",
+    "bellFailed": "Your notifications could not be loaded."
+  },
+  "home": {
+    "welcome": "Welcome to {name}",
+    "text": "Learn at your own pace, in your own language.",
+    "signedIn": "Signed in as {name}",
+    "explore": "Places"
+  }
+}

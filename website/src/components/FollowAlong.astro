@@ -1,0 +1,14 @@
+---
+import { youtube } from '../site';
+const he = Astro.locals.starlightRoute.lang === 'he';
+---
+
+<section class="follow not-content" aria-labelledby="follow-along">
+  <h2 id="follow-along">{he ? 'עקבו אחרינו' : 'Follow along'}</h2>
+  <p>
+    {he
+      ? 'רואים את TrickTic Courses נבנה ומשמש בפועל, ושומעים על כל גרסה חדשה, בערוץ היוטיוב TrickTicAI.'
+      : 'Watch TrickTic Courses being built and used, and hear about every new release, on the TrickTicAI YouTube channel.'}
+  </p>
+  <a class="yt-button" href={youtube} rel="me noopener">{he ? 'לערוץ TrickTicAI ביוטיוב' : 'TrickTicAI on YouTube'}</a>
+</section>

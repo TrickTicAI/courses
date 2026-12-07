@@ -1,0 +1,93 @@
+# Installed as .github/workflows/release.yml by scripts/publish/clean-copy.sh in the public copy.
+# GitHub-hosted runners only: arm64 is built under QEMU on ubuntu-latest (no arm or larger
+# runners, which are billed in a private repository).
+#
+# Public-only steps write outside the repository: the image push to public GHCR and the keyless
+# attestations, which go to the public Sigstore transparency log. They run only when the
+# repository is public. In a private rehearsal (repository variable COURSES_PUBLIC_CI=rehearsal)
+# they are skipped and the run summary says so; the release itself is still published inside
+# the private repository so the documented install command can be tested against it.
+name: Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: courses-release
+jobs:
+  release:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event.repository.private == false || vars.COURSES_PUBLIC_CI == 'rehearsal')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions: {contents: write, packages: write, id-token: write, attestations: write}
+    env:
+      PUBLIC: ${{ github.event.repository.private == false }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Check the version is available
+        run: |
+          tag="v$(cat installer/VERSION)"
+          test -z "$(gh release list --exclude-drafts --limit 1000 --json tagName --jq '.[].tagName' | awk -v tag="$tag" '$0==tag')"
+          printf '### Release %s\n\n' "$tag" >> "$GITHUB_STEP_SUMMARY"
+      - name: Emulate arm64
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1
+        with: {platforms: arm64}
+      - name: Build the multi-platform release with SBOM and provenance
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          deploy/release/build.sh "$RUNNER_TEMP/release"
+      - name: Install the previous release and upgrade to the candidate
+        run: |
+          previous=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // empty')
+          if [[ -n $previous ]]; then
+            python3 installer/lifecycle-test.py --previous-tag "$previous" --bundle "$RUNNER_TEMP/release"
+            echo "- Upgrade test from $previous: passed" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Upgrade test: skipped, this is the first release" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python3 installer/lifecycle-test.py --bundle "$RUNNER_TEMP/release"
+          echo "- Fresh install test: passed" >> "$GITHUB_STEP_SUMMARY"
+      - name: Copy the OCI index to public GHCR
+        if: env.PUBLIC == 'true'
+        run: |
+          deploy/release/push-public-image.sh "$RUNNER_TEMP/release"
+          echo "IMAGE_NAME=$(cat "$RUNNER_TEMP/release/registry.image")" >> "$GITHUB_ENV"
+          echo "IMAGE_DIGEST=$(cat "$RUNNER_TEMP/release/registry.digest")" >> "$GITHUB_ENV"
+      - name: Finalize the release manifest
+        run: |
+          args=()
+          if [[ $PUBLIC == true ]]; then args+=(--keyless-attestation --registry-digest "$IMAGE_DIGEST"); fi
+          python3 deploy/release/manifest.py "$RUNNER_TEMP/release" amd64 arm64 "${args[@]}"
+      - name: Sign the manifest (public Sigstore log)
+        if: env.PUBLIC == 'true'
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-path: ${{ runner.temp }}/release/manifest.json
+      - name: Sign the image (public Sigstore log)
+        if: env.PUBLIC == 'true'
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-name: ${{ env.IMAGE_NAME }}
+          subject-digest: ${{ env.IMAGE_DIGEST }}
+      - name: Publish the GitHub release
+        env:
+          COURSES_RELEASE_REPO: ${{ github.repository }}
+          COURSES_RELEASE_VISIBILITY: ${{ github.event.repository.private && 'private' || 'public' }}
+        run: |
+          deploy/release/publish.sh "$RUNNER_TEMP/release"
+          echo "- GitHub release: published with the installer, manifest and both platform images" >> "$GITHUB_STEP_SUMMARY"
+      - name: Summarize the public-only steps
+        if: always()
+        run: |
+          if [[ $PUBLIC == true ]]; then
+            echo "- Public GHCR image and keyless attestations: ${IMAGE_NAME:-not pushed}@${IMAGE_DIGEST:-}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "- Rehearsal in a private repository: the public GHCR push and the keyless"
+              echo "  attestations (public Sigstore log) were skipped. The manifest records"
+              echo "  keyless_attestation false and no registry digest."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

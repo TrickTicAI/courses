@@ -1,0 +1,72 @@
+x-service: &service
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "3"}
+  restart: unless-stopped
+
+x-runtime: &runtime
+  <<: *service
+  image: ${RUNTIME_IMAGE:?}
+  init: true
+  # Uploads, staged videos and conversions. The app writes them and the worker reads them.
+  volumes: [media:/var/lib/courses/media]
+  environment: &bootstrap
+    DATABASE_URL: postgres://courses:${DB_PASSWORD:?}@postgres:5432/courses
+    COURSES_RELEASE: ${COURSES_RELEASE:-}
+    SECRET_KEY: ${SECRET_KEY:?}
+    APP_URL: ${APP_URL:?}
+    COURSES_STORAGE_PATH: /var/lib/courses/media
+services:
+  postgres:
+    <<: *service
+    image: postgres:18.7-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+    ports: []
+    environment:
+      POSTGRES_USER: courses
+      POSTGRES_DB: courses
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "courses", "-d", "courses"]
+      start_period: 2m
+      start_interval: 3s
+      interval: 30s
+      timeout: 3s
+      retries: 4
+  migrate:
+    <<: *runtime
+    restart: "no"
+    depends_on: {postgres: {condition: service_healthy}}
+    command: [node, dist/migrate.mjs]
+  worker:
+    <<: *runtime
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    command: [node, dist/worker.mjs]
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.exit(Date.now()-Number(require('fs').readFileSync('/tmp/courses-worker-health','utf8'))<60000?0:1)"]
+      start_period: 2m
+      start_interval: 3s
+      interval: 30s
+      timeout: 4s
+      retries: 4
+  app:
+    ports: ["127.0.0.1:${APP_PORT:-3000}:3000"]
+    <<: *runtime
+    depends_on: {worker: {condition: service_healthy}}
+    environment:
+      <<: *bootstrap
+      COURSES_METRICS_TOKEN: ${COURSES_METRICS_TOKEN:-}
+      COURSES_SENTRY_DSN: ${COURSES_SENTRY_DSN:-}
+      PORT: "3000"
+      SETUP_CODE: ${SETUP_CODE:?}
+      SETUP_OWNER_EMAIL: ${SETUP_OWNER_EMAIL:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health/ready').then(r=>process.exit(r.ok?0:1))"]
+      start_period: 2m
+      start_interval: 3s
+      interval: 30s
+      timeout: 5s
+      retries: 4
+volumes:
+  pgdata: {}
+  media: {}

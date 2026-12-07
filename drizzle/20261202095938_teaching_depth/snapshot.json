@@ -1,0 +1,2830 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "cf105c92-ab26-423b-b6ca-b66b9477c370",
+  "prevIds": [
+    "ef2233f6-a24e-4155-b12f-d2d68676c769"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "role"
+      ],
+      "writes": [
+        "s|enum|public.role"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assignments_tasks"
+      ],
+      "writes": [
+        "s|tbl|public.assignments_tasks",
+        "n|tbl|public.assignments_tasks",
+        "e|tbl|public.assignments_tasks",
+        "n|rel|public.assignments_tasks",
+        "n|type|public.assignments_tasks",
+        "n|rel|public.assignments_tasks_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assignments_files"
+      ],
+      "writes": [
+        "s|tbl|public.assignments_files",
+        "n|tbl|public.assignments_files",
+        "e|tbl|public.assignments_files",
+        "n|rel|public.assignments_files",
+        "n|type|public.assignments_files",
+        "n|rel|public.assignments_files_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assignments_submissions"
+      ],
+      "writes": [
+        "s|tbl|public.assignments_submissions",
+        "n|tbl|public.assignments_submissions",
+        "e|tbl|public.assignments_submissions",
+        "n|rel|public.assignments_submissions",
+        "n|type|public.assignments_submissions",
+        "n|rel|public.assignments_submissions_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "discussions_comments"
+      ],
+      "writes": [
+        "s|tbl|public.discussions_comments",
+        "n|tbl|public.discussions_comments",
+        "e|tbl|public.discussions_comments",
+        "n|rel|public.discussions_comments",
+        "n|type|public.discussions_comments",
+        "n|rel|public.discussions_comments_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "discussions_course_settings"
+      ],
+      "writes": [
+        "s|tbl|public.discussions_course_settings",
+        "n|tbl|public.discussions_course_settings",
+        "e|tbl|public.discussions_course_settings",
+        "n|rel|public.discussions_course_settings",
+        "n|type|public.discussions_course_settings",
+        "n|rel|public.discussions_course_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "discussions_reports"
+      ],
+      "writes": [
+        "s|tbl|public.discussions_reports",
+        "n|tbl|public.discussions_reports",
+        "e|tbl|public.discussions_reports",
+        "n|rel|public.discussions_reports",
+        "n|type|public.discussions_reports",
+        "n|rel|public.discussions_reports_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups_courses"
+      ],
+      "writes": [
+        "s|tbl|public.groups_courses",
+        "n|tbl|public.groups_courses",
+        "e|tbl|public.groups_courses",
+        "n|rel|public.groups_courses",
+        "n|type|public.groups_courses",
+        "n|rel|public.groups_courses_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups_cohorts"
+      ],
+      "writes": [
+        "s|tbl|public.groups_cohorts",
+        "n|tbl|public.groups_cohorts",
+        "e|tbl|public.groups_cohorts",
+        "n|rel|public.groups_cohorts",
+        "n|type|public.groups_cohorts",
+        "n|rel|public.groups_cohorts_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups_members"
+      ],
+      "writes": [
+        "s|tbl|public.groups_members",
+        "n|tbl|public.groups_members",
+        "e|tbl|public.groups_members",
+        "n|rel|public.groups_members",
+        "n|type|public.groups_members",
+        "n|rel|public.groups_members_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "learning_instructors"
+      ],
+      "writes": [
+        "s|tbl|public.learning_instructors",
+        "n|tbl|public.learning_instructors",
+        "e|tbl|public.learning_instructors",
+        "n|rel|public.learning_instructors",
+        "n|type|public.learning_instructors",
+        "n|rel|public.learning_instructors_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "notifications_preferences"
+      ],
+      "writes": [
+        "s|tbl|public.notifications_preferences",
+        "n|tbl|public.notifications_preferences",
+        "e|tbl|public.notifications_preferences",
+        "n|rel|public.notifications_preferences",
+        "n|type|public.notifications_preferences",
+        "n|rel|public.notifications_preferences_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "release_rules"
+      ],
+      "writes": [
+        "s|tbl|public.release_rules",
+        "n|tbl|public.release_rules",
+        "e|tbl|public.release_rules",
+        "n|rel|public.release_rules",
+        "n|type|public.release_rules",
+        "n|rel|public.release_rules_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "reviews_ratings"
+      ],
+      "writes": [
+        "s|tbl|public.reviews_ratings",
+        "n|tbl|public.reviews_ratings",
+        "e|tbl|public.reviews_ratings",
+        "n|rel|public.reviews_ratings",
+        "n|type|public.reviews_ratings",
+        "n|rel|public.reviews_ratings_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "courses_access_sources",
+        "gained_at"
+      ],
+      "writes": [
+        "s|col|public.courses_access_sources.gained_at",
+        "n|col|public.courses_access_sources.gained_at",
+        "e|col|public.courses_access_sources.gained_at"
+      ],
+      "reads": [
+        "n|tbl|public.courses_access_sources",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assignments_files",
+        "assignments_files_submission_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assignments_files_submission_id_index",
+        "n|idx|public.assignments_files_submission_id_index",
+        "e|idx|public.assignments_files_submission_id_index",
+        "n|rel|public.assignments_files_submission_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assignments_files",
+        "n|sch|public",
+        "n|col|public.assignments_files.submission_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assignments_submissions",
+        "assignments_submissions_lesson_id_user_id_attempt_index"
+      ],
+      "writes": [
+        "s|idx|public.assignments_submissions_lesson_id_user_id_attempt_index",
+        "n|idx|public.assignments_submissions_lesson_id_user_id_attempt_index",
+        "e|idx|public.assignments_submissions_lesson_id_user_id_attempt_index",
+        "n|rel|public.assignments_submissions_lesson_id_user_id_attempt_index"
+      ],
+      "reads": [
+        "n|tbl|public.assignments_submissions",
+        "n|sch|public",
+        "n|col|public.assignments_submissions.lesson_id",
+        "n|col|public.assignments_submissions.user_id",
+        "n|col|public.assignments_submissions.attempt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assignments_submissions",
+        "assignments_submissions_lesson_id_state_index"
+      ],
+      "writes": [
+        "s|idx|public.assignments_submissions_lesson_id_state_index",
+        "n|idx|public.assignments_submissions_lesson_id_state_index",
+        "e|idx|public.assignments_submissions_lesson_id_state_index",
+        "n|rel|public.assignments_submissions_lesson_id_state_index"
+      ],
+      "reads": [
+        "n|tbl|public.assignments_submissions",
+        "n|sch|public",
+        "n|col|public.assignments_submissions.lesson_id",
+        "n|col|public.assignments_submissions.state"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "discussions_comments",
+        "discussions_comments_lesson_id_created_at_index"
+      ],
+      "writes": [
+        "s|idx|public.discussions_comments_lesson_id_created_at_index",
+        "n|idx|public.discussions_comments_lesson_id_created_at_index",
+        "e|idx|public.discussions_comments_lesson_id_created_at_index",
+        "n|rel|public.discussions_comments_lesson_id_created_at_index"
+      ],
+      "reads": [
+        "n|tbl|public.discussions_comments",
+        "n|sch|public",
+        "n|col|public.discussions_comments.lesson_id",
+        "n|col|public.discussions_comments.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "groups_members",
+        "groups_members_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.groups_members_user_id_index",
+        "n|idx|public.groups_members_user_id_index",
+        "e|idx|public.groups_members_user_id_index",
+        "n|rel|public.groups_members_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.groups_members",
+        "n|sch|public",
+        "n|col|public.groups_members.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "release_rules",
+        "release_rules_lesson_id_index"
+      ],
+      "writes": [
+        "s|idx|public.release_rules_lesson_id_index",
+        "n|idx|public.release_rules_lesson_id_index",
+        "e|idx|public.release_rules_lesson_id_index",
+        "n|rel|public.release_rules_lesson_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.release_rules",
+        "n|sch|public",
+        "n|col|public.release_rules.lesson_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "release_rules",
+        "release_rules_section_id_index"
+      ],
+      "writes": [
+        "s|idx|public.release_rules_section_id_index",
+        "n|idx|public.release_rules_section_id_index",
+        "e|idx|public.release_rules_section_id_index",
+        "n|rel|public.release_rules_section_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.release_rules",
+        "n|sch|public",
+        "n|col|public.release_rules.section_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assignments_tasks"
+      ],
+      "writes": [
+        "s|fk|public.assignments_tasks.assignments_tasks_lesson_id_lessons_id_fkey",
+        "n|fk|public.assignments_tasks.assignments_tasks_lesson_id_lessons_id_fkey",
+        "e|fk|public.assignments_tasks.assignments_tasks_lesson_id_lessons_id_fkey",
+        "n|con|public.assignments_tasks.assignments_tasks_lesson_id_lessons_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assignments_tasks",
+        "n|sch|public",
+        "n|tbl|public.lessons",
+        "n|sch|public",
+        "n|col|public.assignments_tasks.lesson_id",
+        "n|col|public.lessons.id",
+        "e|uniqueness|public.lessons.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assignments_files"
+      ],
+      "writes": [
+        "s|fk|public.assignments_files.assignments_files_submission_id_assignments_submissions_id_fkey",
+        "n|fk|public.assignments_files.assignments_files_submission_id_assignments_submissions_id_fkey",
+        "e|fk|public.assignments_files.assignments_files_submission_id_assignments_submissions_id_fkey",
+        "n|con|public.assignments_files.assignments_files_submission_id_assignments_submissions_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assignments_files",
+        "n|sch|public",
+        "n|tbl|public.assignments_submissions",
+        "n|sch|public",
+        "n|col|public.assignments_files.submission_id",
+        "n|col|public.assignments_submissions.id",
+        "e|uniqueness|public.assignments_submissions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assignments_submissions"
+      ],
+      "writes": [
+        "s|fk|public.assignments_submissions.assignments_submissions_lesson_id_lessons_id_fkey",
+        "n|fk|public.assignments_submissions.assignments_submissions_lesson_id_lessons_id_fkey",
+        "e|fk|public.assignments_submissions.assignments_submissions_lesson_id_lessons_id_fkey",
+        "n|con|public.assignments_submissions.assignments_submissions_lesson_id_lessons_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assignments_submissions",
+        "n|sch|public",
+        "n|tbl|public.lessons",
+        "n|sch|public",
+        "n|col|public.assignments_submissions.lesson_id",
+        "n|col|public.lessons.id",
+        "e|uniqueness|public.lessons.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assignments_submissions"
+      ],
+      "writes": [
+        "s|fk|public.assignments_submissions.assignments_submissions_user_id_users_id_fkey",
+        "n|fk|public.assignments_submissions.assignments_submissions_user_id_users_id_fkey",
+        "e|fk|public.assignments_submissions.assignments_submissions_user_id_users_id_fkey",
+        "n|con|public.assignments_submissions.assignments_submissions_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assignments_submissions",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.assignments_submissions.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assignments_submissions"
+      ],
+      "writes": [
+        "s|fk|public.assignments_submissions.assignments_submissions_reviewed_by_users_id_fkey",
+        "n|fk|public.assignments_submissions.assignments_submissions_reviewed_by_users_id_fkey",
+        "e|fk|public.assignments_submissions.assignments_submissions_reviewed_by_users_id_fkey",
+        "n|con|public.assignments_submissions.assignments_submissions_reviewed_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assignments_submissions",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.assignments_submissions.reviewed_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "discussions_comments"
+      ],
+      "writes": [
+        "s|fk|public.discussions_comments.discussions_comments_lesson_id_lessons_id_fkey",
+        "n|fk|public.discussions_comments.discussions_comments_lesson_id_lessons_id_fkey",
+        "e|fk|public.discussions_comments.discussions_comments_lesson_id_lessons_id_fkey",
+        "n|con|public.discussions_comments.discussions_comments_lesson_id_lessons_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.discussions_comments",
+        "n|sch|public",
+        "n|tbl|public.lessons",
+        "n|sch|public",
+        "n|col|public.discussions_comments.lesson_id",
+        "n|col|public.lessons.id",
+        "e|uniqueness|public.lessons.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "discussions_comments"
+      ],
+      "writes": [
+        "s|fk|public.discussions_comments.discussions_comments_user_id_users_id_fkey",
+        "n|fk|public.discussions_comments.discussions_comments_user_id_users_id_fkey",
+        "e|fk|public.discussions_comments.discussions_comments_user_id_users_id_fkey",
+        "n|con|public.discussions_comments.discussions_comments_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.discussions_comments",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.discussions_comments.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "discussions_comments"
+      ],
+      "writes": [
+        "s|fk|public.discussions_comments.discussions_comments_parent_id_discussions_comments_id_fkey",
+        "n|fk|public.discussions_comments.discussions_comments_parent_id_discussions_comments_id_fkey",
+        "e|fk|public.discussions_comments.discussions_comments_parent_id_discussions_comments_id_fkey",
+        "n|con|public.discussions_comments.discussions_comments_parent_id_discussions_comments_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.discussions_comments",
+        "n|sch|public",
+        "n|tbl|public.discussions_comments",
+        "n|sch|public",
+        "n|col|public.discussions_comments.parent_id",
+        "n|col|public.discussions_comments.id",
+        "e|uniqueness|public.discussions_comments.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "discussions_course_settings"
+      ],
+      "writes": [
+        "s|fk|public.discussions_course_settings.discussions_course_settings_course_id_courses_id_fkey",
+        "n|fk|public.discussions_course_settings.discussions_course_settings_course_id_courses_id_fkey",
+        "e|fk|public.discussions_course_settings.discussions_course_settings_course_id_courses_id_fkey",
+        "n|con|public.discussions_course_settings.discussions_course_settings_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.discussions_course_settings",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.discussions_course_settings.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "discussions_reports"
+      ],
+      "writes": [
+        "s|fk|public.discussions_reports.discussions_reports_comment_id_discussions_comments_id_fkey",
+        "n|fk|public.discussions_reports.discussions_reports_comment_id_discussions_comments_id_fkey",
+        "e|fk|public.discussions_reports.discussions_reports_comment_id_discussions_comments_id_fkey",
+        "n|con|public.discussions_reports.discussions_reports_comment_id_discussions_comments_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.discussions_reports",
+        "n|sch|public",
+        "n|tbl|public.discussions_comments",
+        "n|sch|public",
+        "n|col|public.discussions_reports.comment_id",
+        "n|col|public.discussions_comments.id",
+        "e|uniqueness|public.discussions_comments.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "discussions_reports"
+      ],
+      "writes": [
+        "s|fk|public.discussions_reports.discussions_reports_user_id_users_id_fkey",
+        "n|fk|public.discussions_reports.discussions_reports_user_id_users_id_fkey",
+        "e|fk|public.discussions_reports.discussions_reports_user_id_users_id_fkey",
+        "n|con|public.discussions_reports.discussions_reports_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.discussions_reports",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.discussions_reports.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups_courses"
+      ],
+      "writes": [
+        "s|fk|public.groups_courses.groups_courses_group_id_groups_cohorts_id_fkey",
+        "n|fk|public.groups_courses.groups_courses_group_id_groups_cohorts_id_fkey",
+        "e|fk|public.groups_courses.groups_courses_group_id_groups_cohorts_id_fkey",
+        "n|con|public.groups_courses.groups_courses_group_id_groups_cohorts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.groups_courses",
+        "n|sch|public",
+        "n|tbl|public.groups_cohorts",
+        "n|sch|public",
+        "n|col|public.groups_courses.group_id",
+        "n|col|public.groups_cohorts.id",
+        "e|uniqueness|public.groups_cohorts.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups_courses"
+      ],
+      "writes": [
+        "s|fk|public.groups_courses.groups_courses_course_id_courses_id_fkey",
+        "n|fk|public.groups_courses.groups_courses_course_id_courses_id_fkey",
+        "e|fk|public.groups_courses.groups_courses_course_id_courses_id_fkey",
+        "n|con|public.groups_courses.groups_courses_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.groups_courses",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.groups_courses.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups_members"
+      ],
+      "writes": [
+        "s|fk|public.groups_members.groups_members_group_id_groups_cohorts_id_fkey",
+        "n|fk|public.groups_members.groups_members_group_id_groups_cohorts_id_fkey",
+        "e|fk|public.groups_members.groups_members_group_id_groups_cohorts_id_fkey",
+        "n|con|public.groups_members.groups_members_group_id_groups_cohorts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.groups_members",
+        "n|sch|public",
+        "n|tbl|public.groups_cohorts",
+        "n|sch|public",
+        "n|col|public.groups_members.group_id",
+        "n|col|public.groups_cohorts.id",
+        "e|uniqueness|public.groups_cohorts.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups_members"
+      ],
+      "writes": [
+        "s|fk|public.groups_members.groups_members_user_id_users_id_fkey",
+        "n|fk|public.groups_members.groups_members_user_id_users_id_fkey",
+        "e|fk|public.groups_members.groups_members_user_id_users_id_fkey",
+        "n|con|public.groups_members.groups_members_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.groups_members",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.groups_members.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "learning_instructors"
+      ],
+      "writes": [
+        "s|fk|public.learning_instructors.learning_instructors_course_id_courses_id_fkey",
+        "n|fk|public.learning_instructors.learning_instructors_course_id_courses_id_fkey",
+        "e|fk|public.learning_instructors.learning_instructors_course_id_courses_id_fkey",
+        "n|con|public.learning_instructors.learning_instructors_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.learning_instructors",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.learning_instructors.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "learning_instructors"
+      ],
+      "writes": [
+        "s|fk|public.learning_instructors.learning_instructors_user_id_users_id_fkey",
+        "n|fk|public.learning_instructors.learning_instructors_user_id_users_id_fkey",
+        "e|fk|public.learning_instructors.learning_instructors_user_id_users_id_fkey",
+        "n|con|public.learning_instructors.learning_instructors_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.learning_instructors",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.learning_instructors.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "notifications_preferences"
+      ],
+      "writes": [
+        "s|fk|public.notifications_preferences.notifications_preferences_user_id_users_id_fkey",
+        "n|fk|public.notifications_preferences.notifications_preferences_user_id_users_id_fkey",
+        "e|fk|public.notifications_preferences.notifications_preferences_user_id_users_id_fkey",
+        "n|con|public.notifications_preferences.notifications_preferences_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.notifications_preferences",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.notifications_preferences.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "release_rules"
+      ],
+      "writes": [
+        "s|fk|public.release_rules.release_rules_course_id_courses_id_fkey",
+        "n|fk|public.release_rules.release_rules_course_id_courses_id_fkey",
+        "e|fk|public.release_rules.release_rules_course_id_courses_id_fkey",
+        "n|con|public.release_rules.release_rules_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.release_rules",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.release_rules.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "release_rules"
+      ],
+      "writes": [
+        "s|fk|public.release_rules.release_rules_lesson_id_lessons_id_fkey",
+        "n|fk|public.release_rules.release_rules_lesson_id_lessons_id_fkey",
+        "e|fk|public.release_rules.release_rules_lesson_id_lessons_id_fkey",
+        "n|con|public.release_rules.release_rules_lesson_id_lessons_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.release_rules",
+        "n|sch|public",
+        "n|tbl|public.lessons",
+        "n|sch|public",
+        "n|col|public.release_rules.lesson_id",
+        "n|col|public.lessons.id",
+        "e|uniqueness|public.lessons.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "release_rules"
+      ],
+      "writes": [
+        "s|fk|public.release_rules.release_rules_section_id_sections_id_fkey",
+        "n|fk|public.release_rules.release_rules_section_id_sections_id_fkey",
+        "e|fk|public.release_rules.release_rules_section_id_sections_id_fkey",
+        "n|con|public.release_rules.release_rules_section_id_sections_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.release_rules",
+        "n|sch|public",
+        "n|tbl|public.sections",
+        "n|sch|public",
+        "n|col|public.release_rules.section_id",
+        "n|col|public.sections.id",
+        "e|uniqueness|public.sections.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reviews_ratings"
+      ],
+      "writes": [
+        "s|fk|public.reviews_ratings.reviews_ratings_course_id_courses_id_fkey",
+        "n|fk|public.reviews_ratings.reviews_ratings_course_id_courses_id_fkey",
+        "e|fk|public.reviews_ratings.reviews_ratings_course_id_courses_id_fkey",
+        "n|con|public.reviews_ratings.reviews_ratings_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reviews_ratings",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.reviews_ratings.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reviews_ratings"
+      ],
+      "writes": [
+        "s|fk|public.reviews_ratings.reviews_ratings_user_id_users_id_fkey",
+        "n|fk|public.reviews_ratings.reviews_ratings_user_id_users_id_fkey",
+        "e|fk|public.reviews_ratings.reviews_ratings_user_id_users_id_fkey",
+        "n|con|public.reviews_ratings.reviews_ratings_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reviews_ratings",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.reviews_ratings.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "assignments_tasks",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "assignments_files",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "assignments_submissions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "discussions_comments",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "discussions_course_settings",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "discussions_reports",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "groups_courses",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "groups_cohorts",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "groups_members",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "learning_instructors",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "notifications_preferences",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "release_rules",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "reviews_ratings",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_tasks",
+        "name": "lesson_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_tasks",
+        "name": "prompt",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_tasks",
+        "name": "required",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_files",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_files",
+        "name": "submission_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_files",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_files",
+        "name": "data",
+        "type": "bytea",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "lesson_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "body",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "link",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "state",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "feedback",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "score",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "reviewed_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "attempt",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "courses_access_sources",
+        "name": "gained_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "lesson_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "parent_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "body",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "instructor",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "hidden",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "removed",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_course_settings",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_course_settings",
+        "name": "enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_reports",
+        "name": "comment_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_reports",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_courses",
+        "name": "group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_courses",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_courses",
+        "name": "starts_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_cohorts",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_cohorts",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_members",
+        "name": "group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_members",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "learning_instructors",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "learning_instructors",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notifications_preferences",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notifications_preferences",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notifications_preferences",
+        "name": "enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "lesson_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "section_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "opens_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "after_days",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "required_lessons",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "required_quiz",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews_ratings",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews_ratings",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews_ratings",
+        "name": "rating",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews_ratings",
+        "name": "body",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews_ratings",
+        "name": "hidden",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_files",
+        "name": "assignments_files_submission_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "submission_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "assignments_submissions_lesson_id_user_id_attempt_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "lesson_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "attempt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "assignments_submissions_lesson_id_state_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "lesson_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "state",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "discussions_comments_lesson_id_created_at_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "lesson_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_members",
+        "name": "groups_members_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "release_rules_lesson_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "lesson_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "release_rules_section_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "section_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_tasks",
+        "name": "assignments_tasks_lesson_id_lessons_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "lesson_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "lessons",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_files",
+        "name": "assignments_files_submission_id_assignments_submissions_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "submission_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "assignments_submissions",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "assignments_submissions_lesson_id_lessons_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "lesson_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "lessons",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "assignments_submissions_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "assignments_submissions_reviewed_by_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "reviewed_by"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "discussions_comments_lesson_id_lessons_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "lesson_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "lessons",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "discussions_comments_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "discussions_comments_parent_id_discussions_comments_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "parent_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "discussions_comments",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_course_settings",
+        "name": "discussions_course_settings_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_reports",
+        "name": "discussions_reports_comment_id_discussions_comments_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "comment_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "discussions_comments",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_reports",
+        "name": "discussions_reports_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_courses",
+        "name": "groups_courses_group_id_groups_cohorts_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "group_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "groups_cohorts",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_courses",
+        "name": "groups_courses_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_members",
+        "name": "groups_members_group_id_groups_cohorts_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "group_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "groups_cohorts",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_members",
+        "name": "groups_members_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "learning_instructors",
+        "name": "learning_instructors_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "learning_instructors",
+        "name": "learning_instructors_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notifications_preferences",
+        "name": "notifications_preferences_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "release_rules_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "release_rules_lesson_id_lessons_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "lesson_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "lessons",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "release_rules_section_id_sections_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "section_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "sections",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews_ratings",
+        "name": "reviews_ratings_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews_ratings",
+        "name": "reviews_ratings_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_reports",
+        "name": "discussions_reports_pkey",
+        "columns": [
+          "comment_id",
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_courses",
+        "name": "groups_courses_pkey",
+        "columns": [
+          "group_id",
+          "course_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_members",
+        "name": "groups_members_pkey",
+        "columns": [
+          "group_id",
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "learning_instructors",
+        "name": "learning_instructors_pkey",
+        "columns": [
+          "course_id",
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notifications_preferences",
+        "name": "notifications_preferences_pkey",
+        "columns": [
+          "user_id",
+          "kind"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews_ratings",
+        "name": "reviews_ratings_pkey",
+        "columns": [
+          "course_id",
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_tasks",
+        "name": "assignments_tasks_pkey",
+        "columns": [
+          "lesson_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_files",
+        "name": "assignments_files_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments_submissions",
+        "name": "assignments_submissions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_comments",
+        "name": "discussions_comments_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "discussions_course_settings",
+        "name": "discussions_course_settings_pkey",
+        "columns": [
+          "course_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups_cohorts",
+        "name": "groups_cohorts_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "release_rules",
+        "name": "release_rules_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"role\"]",
+      "set": {
+        "values": [
+          "owner",
+          "admin",
+          "instructor",
+          "learner"
+        ]
+      }
+    }
+  ]
+}

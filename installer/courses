@@ -1,0 +1,561 @@
+#!/usr/bin/env python3
+"""Install and operate one TrickTic Courses Compose project."""
+
+import argparse
+import contextlib
+import fcntl
+import ipaddress
+import json
+import os
+import re
+import secrets
+import shutil
+import socket
+import subprocess as sp
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+from release import VERSION, atomic, digest, fetch
+
+HERE = Path(__file__).resolve().parent
+# Upgrading with an older installer extracts its original file list. The verified
+# release archive beside it also carries optional commands added by this version.
+sys.path.append(str(HERE / "courses-installer.pyz"))
+ERROR = re.compile(
+    r'\b(?:error|fatal|panic|exception)\b|"(?:event|level)":"[^"]*error"|\x22status\x22:\s*5\d\d',
+    re.I,
+)
+
+
+class Invalid(Exception):
+    pass
+
+
+class Unhealthy(Exception):
+    pass
+
+
+def require(ok, message):
+    if not ok:
+        raise Invalid(message)
+
+
+def version(value):
+    require(
+        value and VERSION.fullmatch(value), "Use an exact release version without the v prefix."
+    )
+    return value
+
+
+def location(value):
+    require(
+        value and Path(value).is_absolute() and Path(value) != Path("/"),
+        "Use an absolute installation directory.",
+    )
+    path = Path(value)
+    require(path == path.resolve(), "Use a canonical path without symlinks or parent components.")
+    return path
+
+
+def options(args):
+    try:
+        addr = ipaddress.ip_address(args.bind_address)
+    except ValueError as exc:
+        raise Invalid("Use a numeric bind address.") from exc
+    require("%" not in str(addr), "Use a bind address without an IPv6 zone identifier.")
+    domain = args.domain or ""
+    email = args.owner_email or ""
+    if domain:
+        require(
+            len(domain) <= 253
+            and all(
+                re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
+                for label in domain.split(".")
+            )
+            and re.search(r"\.[a-z]{2,63}$", domain),
+            "Use a fully qualified lower-case DNS name.",
+        )
+        require(args.port in (None, 443), "Automatic HTTPS uses ports 80 and 443.")
+    else:
+        require(
+            addr.is_loopback
+            or any(
+                addr in net
+                for net in map(
+                    ipaddress.ip_network,
+                    ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "fc00::/7"),
+                )
+            ),
+            "Plain HTTP requires a specific loopback, LAN or tailnet address.",
+        )
+    if email:
+        local, sep, mail_domain = email.partition("@")
+        labels = mail_domain.split(".")
+        require(
+            sep
+            and 1 <= len(local) <= 64
+            and len(email) <= 254
+            and re.fullmatch(r"[A-Za-z0-9_+%'-]+(?:\.[A-Za-z0-9_+%'-]+)*", local)
+            and len(labels) >= 2
+            and all(
+                re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", part)
+                for part in labels
+            ),
+            "Provide a valid owner email address.",
+        )
+    port = args.port if args.port is not None else (443 if domain else 3000)
+    require(1 <= port <= 65535, "Port must be between 1 and 65535.")
+    return dict(domain=domain, bind=str(addr), port=port, email=email)
+
+
+def check_ports(cfg):
+    for port in [80, 443] if cfg["domain"] else [cfg["port"]]:
+        with socket.socket(socket.AF_INET6 if ":" in cfg["bind"] else socket.AF_INET) as sock:
+            sock.bind((cfg["bind"], port))
+
+
+def origin(cfg):
+    if cfg["domain"]:
+        return "https://" + cfg["domain"]
+    addr = cfg["bind"]
+    return f"http://[{addr}]:{cfg['port']}" if ":" in addr else f"http://{addr}:{cfg['port']}"
+
+
+def prereqs(online):
+    for binary in ["docker"] + (["gh"] if online else []):
+        if not shutil.which(binary):
+            raise FileNotFoundError(f"Missing required tool: {binary}")
+    release = sp.check_output(["docker", "compose", "version", "--short"], text=True).strip()
+    match = re.match(r"^v?(\d+)\.(\d+)", release)
+    require(
+        match and tuple(map(int, match.groups())) >= (2, 24),
+        "Install Docker Compose 2.24 or newer.",
+    )
+    if sp.check_output(["docker", "info", "--format", "{{.OSType}}"], text=True).strip() != "linux":
+        raise Invalid("A Linux Docker engine is required.")
+
+
+def compose(root, cfg, *cmd, **kwargs):
+    kit = root / "versions" / cfg["version"]
+    env = {k: v for k, v in os.environ.items() if not k.startswith("COMPOSE_")}
+    env.update(
+        RUNTIME_IMAGE=cfg["image"],
+        COURSES_RELEASE=cfg["version"],
+        COURSES_METRICS_TOKEN=cfg.get("metrics_token", ""),
+        COURSES_SENTRY_DSN=cfg.get("sentry_dsn", ""),
+        DB_PASSWORD=cfg["db_password"],
+        SECRET_KEY=cfg["secret"],
+        APP_URL=origin(cfg),
+        APP_PORT="3000" if cfg["domain"] else str(cfg["port"]),
+        MEDIA_VOLUME=cfg.get("media_volume", cfg["project"] + "_media"),
+        BIND_ADDRESS=cfg["bind"],
+        DOMAIN=cfg["domain"],
+        SETUP_CODE=cfg["code"],
+        SETUP_OWNER_EMAIL=cfg["email"],
+    )
+    return sp.run(
+        [
+            "docker",
+            "compose",
+            "--env-file",
+            "/dev/null",
+            "-p",
+            cfg["project"],
+            "-f",
+            str(kit / "compose.yaml"),
+            "-f",
+            str(kit / ("https.yaml" if cfg["domain"] else "plain.yaml")),
+            *cmd,
+        ],
+        env=env,
+        check=kwargs.pop("check", True),
+        **kwargs,
+    )
+
+
+def health(root, cfg, since="5m"):
+    services = ["postgres", "worker", "app"] + (["proxy"] if cfg["domain"] else [])
+    for service in services:
+        cid = compose(root, cfg, "ps", "-q", service, capture_output=True, text=True).stdout.strip()
+        if not cid:
+            raise Unhealthy(f"{service} is stopped. Start the service and inspect its logs.")
+        state = json.loads(sp.check_output(["docker", "inspect", "-f", "{{json .State}}", cid]))
+        if not state["Running"] or (
+            service != "proxy" and state.get("Health", {}).get("Status") != "healthy"
+        ):
+            raise Unhealthy(f"{service} has failed its health check. Inspect its logs.")
+    logs = compose(
+        root,
+        cfg,
+        "logs",
+        "--no-color",
+        "--since",
+        since,
+        *services,
+        "migrate",
+        capture_output=True,
+        text=True,
+    ).stdout
+    # pg_isready can reach PostgreSQL between binding its socket and completing startup.
+    logs = "\n".join(line for line in logs.splitlines()
+                     if not re.search(r"^postgres-[0-9]+\s+\|.* FATAL:\s+the database system is starting up$", line))
+    if ERROR.search(logs):
+        raise Unhealthy("Recent service logs report an error. Inspect the local Compose logs.")
+
+
+def start(root, cfg):
+    since = datetime.now(timezone.utc).isoformat()
+    compose(root, cfg, "up", "-d", "--no-build", "--wait", "--wait-timeout", "180")
+    health(root, cfg, since)
+
+
+def pg(root, cfg, *cmd, **kwargs):
+    return compose(root, cfg, "exec", "-T", "postgres", *cmd, **kwargs)
+
+
+def has_media(root, cfg):
+    return "/var/lib/courses/media" in (root / "versions" / cfg["version"] / "compose.yaml").read_text()
+
+
+def media_tar(root, cfg, mode, stream):
+    args = ["tar", "-C", "/var/lib/courses/media"]
+    if mode == "save":
+        args += ["--exclude=./tmp", "--exclude=./conversion", "-cf", "-", "."]
+        return compose(root, cfg, "run", "--no-deps", "--rm", "-T", "app", *args, stdout=stream)
+    args += ["--no-same-owner", "-xf", "-"]
+    return compose(root, cfg, "run", "--no-deps", "--rm", "-T", "app", *args, stdin=stream)
+
+
+def backup(root, cfg, dest=None):
+    dest = dest or root / "backups"
+    dest.mkdir(exist_ok=True)
+    name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + secrets.token_hex(4)
+    with tempfile.TemporaryDirectory(dir=dest) as tmp:
+        path = Path(tmp)
+        with (path / "database.dump").open("wb") as f:
+            pg(root, cfg, "pg_dump", "-Fc", "-U", "courses", "-d", "courses", stdout=f)
+        if has_media(root, cfg):
+            archive = path / "media.tar"
+            with archive.open("wb") as f:
+                media_tar(root, cfg, "save", f)
+            atomic(path / "media.sha256", digest(archive).encode())
+        atomic(path / "config.json", json.dumps(cfg).encode())
+        path.rename(dest / name)
+    print(f"Backup saved in {dest / name}", flush=True)
+    return dest / name
+
+
+def stage(root, args, v):
+    dest = root / "versions" / v
+    cached = (dest / "image-id").read_text().strip() if dest.is_dir() else None
+    if (
+        cached
+        and sp.run(
+            ["docker", "image", "inspect", cached], stdout=sp.DEVNULL, stderr=sp.DEVNULL
+        ).returncode
+        == 0
+    ):
+        return cached
+    dest.parent.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        folder = Path(tmp)
+        image = fetch(v, folder, args.bundle, args.fingerprint)
+        if cached:
+            require(image == cached, "Immutable release image ID changed.")
+            return cached
+        atomic(folder / "image-id", image.encode())
+        folder.rename(dest)
+    return image
+
+
+def persist(root, cfg):
+    atomic(root / "config.json", json.dumps(cfg, indent=2).encode())
+    link = root / ".courses-next"
+    link.unlink(missing_ok=True)
+    link.symlink_to(Path("versions") / cfg["version"] / "courses")
+    link.replace(root / "courses")
+
+
+def stop_writers(root, cfg):
+    compose(root, cfg, "stop", *(["proxy"] if cfg["domain"] else []), "app", "worker")
+
+
+def restore(root, cfg, path, args):
+    require(
+        path.is_dir() and (path / "database.dump").is_file() and (path / "config.json").is_file(),
+        "Select a complete backup directory.",
+    )
+    source = json.loads((path / "config.json").read_text())
+    v = version(source["version"])
+    # Decrypt settings with the source key. Keep this host's address, DB login and volume identity.
+    target = dict(
+        cfg,
+        version=v,
+        image=stage(root, args, v),
+        secret=source["secret"],
+        code=source["code"],
+        email=source["email"],
+    )
+    if has_media(root, target):
+        archive = path / "media.tar"
+        require(archive.is_file() and (path / "media.sha256").is_file()
+                and digest(archive) == (path / "media.sha256").read_text(), "Missing or damaged media backup.")
+        # Extract into a fresh volume. The old volume remains paired with the old database for rollback.
+        target["media_volume"] = cfg["project"] + "_media_" + secrets.token_hex(6)
+        with archive.open("rb") as f:
+            media_tar(root, target, "restore", f)
+    compose(root, cfg, "up", "-d", "--wait", "postgres")
+    scratch = "restore_" + secrets.token_hex(6)
+    pg(root, cfg, "createdb", "-U", "courses", "-T", "template0", scratch)
+    try:
+        with (path / "database.dump").open("rb") as f:
+            pg(
+                root,
+                cfg,
+                "pg_restore",
+                "--single-transaction",
+                "--exit-on-error",
+                "--no-owner",
+                "-U",
+                "courses",
+                "-d",
+                scratch,
+                stdin=f,
+            )
+        stop_writers(root, cfg)
+        old = "before_" + secrets.token_hex(6)
+        # Both renames commit together; retain the former DB until the restored stack passes health.
+        swap = f"BEGIN; ALTER DATABASE courses RENAME TO {old}; ALTER DATABASE {scratch} RENAME TO courses; COMMIT;"
+        try:
+            pg(
+                root,
+                cfg,
+                "psql",
+                "-X",
+                "-v",
+                "ON_ERROR_STOP=1",
+                "-U",
+                "courses",
+                "-d",
+                "postgres",
+                "-c",
+                swap,
+            )
+        except sp.CalledProcessError:
+            start(root, cfg)
+            raise
+        try:
+            persist(root, target)
+            start(root, target)
+        except Exception:
+            stop_writers(root, target)
+            undo = f"BEGIN; ALTER DATABASE courses RENAME TO {scratch}; ALTER DATABASE {old} RENAME TO courses; COMMIT;"
+            pg(
+                root,
+                cfg,
+                "psql",
+                "-X",
+                "-v",
+                "ON_ERROR_STOP=1",
+                "-U",
+                "courses",
+                "-d",
+                "postgres",
+                "-c",
+                undo,
+            )
+            persist(root, cfg)
+            start(root, cfg)
+            raise
+        pg(root, target, "dropdb", "-U", "courses", old)
+    finally:
+        pg(root, cfg, "dropdb", "--if-exists", "-U", "courses", scratch)
+
+
+def operate(root, args, requested):
+    file = root / "config.json"
+    cfg = json.loads(file.read_bytes()) if file.exists() else None
+    pending = root / "update-backup"
+    if pending.exists() and args.command not in ("restore", "restore-offsite", "health"):
+        raise Invalid(f"Interrupted update. Restore the backup at {pending.read_text()}.")
+    if args.command == "install":
+        if cfg:
+            for key in ("bind", "port", "email", "domain"):
+                flag = {"bind": "bind_address", "email": "owner_email"}.get(key, key)
+                if getattr(args, flag + "_given") and requested[key] != cfg[key]:
+                    raise Invalid(f"Existing installation has a different {flag}.")
+            if args.version and cfg["version"] != args.version:
+                raise Invalid("Use update to change the installed version.")
+            stage(root, args, cfg["version"])
+        else:
+            require(
+                not any(p.name not in ("versions",) for p in root.iterdir()),
+                "Installation directory must be empty.",
+            )
+            check_ports(requested)
+            v = version(args.version or (HERE / "VERSION").read_text().strip())
+            cfg = dict(
+                requested,
+                project="courses-" + secrets.token_hex(8),
+                version=v,
+                image=stage(root, args, v),
+                db_password=secrets.token_hex(32),
+                secret=secrets.token_hex(32),
+                code=secrets.token_hex(32),
+            )
+        for variable, key in (("COURSES_METRICS_TOKEN", "metrics_token"), ("COURSES_SENTRY_DSN", "sentry_dsn")):
+            if variable in os.environ:
+                cfg[key] = os.environ[variable]
+        persist(root, cfg)
+        start(root, cfg)
+        if args.offsite_config:
+            from offsite import install_timer
+            install_timer(root, cfg, args.offsite_config, pg)
+        print("Setup address:", origin(cfg) + "/en/setup")
+        print("One-time setup code:", cfg["code"])
+        return
+    require(cfg is not None, "No Courses installation at this directory.")
+    if args.command == "health":
+        # Older release images do not contain the shared diagnostics reader.
+        if compose(root, cfg, "exec", "-T", "app", "test", "-f", "dist/health.mjs", check=False).returncode == 0:
+            result = compose(root, cfg, "exec", "-T", "app", "node", "dist/health.mjs", check=False)
+            if result.returncode:
+                raise Unhealthy("See the suggested steps above.")
+        health(root, cfg)
+        print("Healthy:", origin(cfg))
+    elif args.command == "move-storage":
+        compose(root, cfg, "exec", "-T", "app", "node", "dist/move-storage.mjs", args.backend)
+    elif args.command == "backup":
+        stop_writers(root, cfg)
+        try:
+            backup(root, cfg)
+        finally:
+            start(root, cfg)
+    elif args.command == "backup-offsite":
+        from offsite import upload
+        stop_writers(root, cfg)
+        try:
+            upload(root, cfg, pg, backup)
+        finally:
+            start(root, cfg)
+    elif args.command == "restore-offsite":
+        from offsite import recover
+        recover(root, cfg, args, restore)
+        pending.unlink(missing_ok=True)
+    elif args.command == "restore":
+        restore(root, cfg, args.backup, args)
+        pending.unlink(missing_ok=True)
+    elif args.command == "update":
+        if args.version == cfg["version"]:
+            health(root, cfg)
+            return
+        stop_writers(root, cfg)
+        try:
+            path = backup(root, cfg)
+        except Exception:
+            start(root, cfg)
+            raise
+        atomic(pending, str(path).encode())
+        try:
+            target = dict(cfg, version=args.version, image=stage(root, args, args.version))
+            persist(root, target)
+            start(root, target)
+        except Exception:
+            print("Update failed. Recovering the pre-update backup.", file=sys.stderr)
+            restore(root, json.loads(file.read_bytes()), path, args)
+            pending.unlink()
+            raise
+        pending.unlink()
+    elif args.command == "stop":
+        compose(root, cfg, "down")
+    elif args.command == "logs":
+        compose(root, cfg, "logs", "--since", "5m", "--tail", "120")
+
+
+def main():
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    subs = parser.add_subparsers(dest="command", required=True)
+    for name in ("install", "health", "backup", "restore", "update", "logs", "stop", "move-storage", "backup-offsite", "restore-offsite"):
+        p = subs.add_parser(name)
+        p.add_argument("--install-dir", default=os.getenv("COURSES_INSTALL_DIR"))
+        if name in ("install", "update", "restore", "restore-offsite"):
+            p.add_argument("--bundle", default=os.getenv("COURSES_BUNDLE"), type=Path)
+            p.add_argument("--fingerprint", default=os.getenv("COURSES_MANIFEST_SHA256"))
+        if name in ("install", "update"):
+            p.add_argument("--version", default=os.getenv("COURSES_VERSION"))
+        if name == "install":
+            for flag in ("bind-address", "domain", "port", "owner-email"):
+                p.add_argument(
+                    "--" + flag,
+                    default=os.getenv("COURSES_" + flag.upper().replace("-", "_")),
+                    type=int if flag == "port" else str,
+                )
+        if name == "move-storage":
+            p.add_argument("backend", choices=("local", "s3"))
+        if name in ("install", "restore-offsite"):
+            p.add_argument("--offsite-config", type=Path, default=os.getenv("COURSES_OFFSITE_CONFIG"))
+        if name == "restore-offsite":
+            p.add_argument("--identity", required=True, type=Path)
+            p.add_argument("--snapshot", default="latest")
+        if name == "restore":
+            p.add_argument("backup", type=Path)
+    args = parser.parse_args()
+    source_dir = (
+        HERE.parent.parent if HERE.parent.name == "versions" else Path.home() / "tricktic-courses"
+    )
+    root = location(args.install_dir or str(source_dir))
+    requested = None
+    if args.command == "install":
+        for flag in ("bind_address", "domain", "port", "owner_email"):
+            setattr(args, flag + "_given", getattr(args, flag) is not None)
+        args.bind_address = args.bind_address or ("0.0.0.0" if args.domain else "127.0.0.1")
+        requested = options(args)
+    if args.command == "update" or getattr(args, "version", None) is not None:
+        version(args.version)
+    bundle = getattr(args, "bundle", None)
+    if bundle or getattr(args, "fingerprint", None):
+        require(
+            bundle and bundle.is_dir() and re.fullmatch("[0-9a-f]{64}", args.fingerprint or ""),
+            "An offline bundle requires its directory and trusted SHA-256 manifest digest.",
+        )
+    if bundle:
+        require(
+            digest(bundle / "manifest.json") == args.fingerprint, "Bundle manifest digest mismatch."
+        )
+    prereqs(
+        args.command in ("install", "update", "restore", "restore-offsite")
+        and not bundle
+        and not (root / "versions" / str(getattr(args, "version", None))).exists()
+    )
+    if args.command == "install" and not root.exists():
+        check_ports(requested)
+        root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    require(
+        root.is_dir() and root.stat().st_uid == os.geteuid() and root.stat().st_mode & 0o077 == 0,
+        "Use a directory owned by you with permissions 0700.",
+    )
+    with contextlib.ExitStack() as stack:
+        fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+        stack.callback(os.close, fd)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        operate(root, args, requested)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (Invalid, ValueError, KeyError) as e:
+        print(f"Configuration: {e}", file=sys.stderr)
+        sys.exit(2)
+    except FileNotFoundError as e:
+        print(str(e), file=sys.stderr)
+        sys.exit(3)
+    except Unhealthy as e:
+        print(str(e), file=sys.stderr)
+        sys.exit(5)
+    except (sp.CalledProcessError, OSError) as e:
+        print(f"Operation failed: {e}", file=sys.stderr)
+        sys.exit(4)

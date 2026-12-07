@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { art: string; title: string }
+const { art, title } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/art/*.webp', { eager: true });
+const src = Object.entries(files).find(([p]) => p.endsWith(`/${art}.webp`))?.[1].default;
+---
+
+<div class="home-card">
+  {src && <Image src={src} alt="" width={56} height={56} format="webp" loading="lazy" />}
+  <h3>{title}</h3>
+  <p><slot /></p>
+</div>

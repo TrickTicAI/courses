@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/.next
+.local
+.env
+.env.*
+!.env.example
+dist
+test-results
+playwright-report
+**/*.tsbuildinfo
+**/*.gen.ts
+platform/ui/gallery/out
+platform/ui/tests/gallery/__screenshots__

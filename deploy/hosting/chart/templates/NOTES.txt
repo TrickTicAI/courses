@@ -1,0 +1,9 @@
+Connect privately with:
+  kubectl -n {{ .Release.Namespace }} port-forward service/{{ .Release.Name }} 3000:3000
+
+Read the one-time setup code in your own terminal:
+  kubectl -n {{ .Release.Namespace }} get secret {{ .Release.Name }}-bootstrap -o jsonpath='{.data.SETUP_CODE}' | base64 -d
+
+Open {{ .Values.appUrl }}/en/setup to claim the school.
+
+Uploads are kept on the {{ .Values.media.existingClaim | default (printf "%s-media" .Release.Name) }} volume claim; back it up with the database.

@@ -1,0 +1,18 @@
+[variables]
+school_domain = "${domain}"
+db_password = "${hash:32}"
+secret = "${hash:64}"
+code = "${hash:48}"
+
+[config]
+env = [
+  "APP_URL=https://${school_domain}",
+  "DB_PASSWORD=${db_password}",
+  "SECRET_KEY=${secret}",
+  "SETUP_CODE=${code}"
+]
+
+[[config.domains]]
+serviceName = "app"
+port = 3000
+host = "${school_domain}"

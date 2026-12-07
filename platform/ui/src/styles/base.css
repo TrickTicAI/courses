@@ -1,0 +1,116 @@
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--canvas);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Keep mixed-script titles and numbers in one family on Hebrew and Arabic pages. */
+  html:lang(he),
+  html:lang(ar),
+  html:lang(ru) {
+    --font-sans: 'Rubik Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: var(--font-sans);
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    min-height: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--fg);
+  }
+
+  /* A visible focus for anything focusable that has no focus style of its own. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Text that takes its own direction (a title in the other language, dir="auto" or <bdi>)
+     still lines up with the page around it: a Hebrew lesson title in an English list starts on
+     the left like its neighbours. Fields keep their own alignment, so typing reads naturally.
+     (text-align: match-parent would say this, but Chromium aligns it to the element's own start.) */
+  :dir(rtl) > :where([dir='auto'], bdi):not(input, textarea) {
+    text-align: right;
+  }
+  :dir(ltr) > :where([dir='auto'], bdi):not(input, textarea) {
+    text-align: left;
+  }
+}
+
+/* Reduced motion: transitions and animations end immediately. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Numbers that line up: times, prices, counts. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A run of Latin, digits, a phone, an e-mail or a file name inside
+     right-to-left text: its own direction, never wrapped. Use with <bdi>. */
+  .ltr-run {
+    direction: ltr;
+    unicode-bidi: isolate;
+    white-space: nowrap;
+  }
+
+  /* Icons that point somewhere (arrows, chevrons) mirror in right-to-left. */
+  [dir='rtl'] .icon-dir {
+    transform: scaleX(-1);
+  }
+
+  /* A thin, quiet scroll bar for a side list that only sometimes scrolls. */
+  .scrollbar-subtle {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, currentColor 22%, transparent) transparent;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* The main button's soft top sheen (over its brand fill). */
+  .sheen {
+    /* Light on the top edge only, so the label sits on the plain brand colour and keeps its contrast. */
+    background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 32%);
+  }
+}

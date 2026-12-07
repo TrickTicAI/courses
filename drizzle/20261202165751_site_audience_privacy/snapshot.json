@@ -1,0 +1,1798 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "179b9a14-fbad-4c4d-a2a1-23875d88e20a",
+  "prevIds": [
+    "99889c32-f2dc-4c8b-b83e-4569927653fb"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "auth_passkeys"
+      ],
+      "writes": [
+        "s|tbl|public.auth_passkeys",
+        "n|tbl|public.auth_passkeys",
+        "e|tbl|public.auth_passkeys",
+        "n|rel|public.auth_passkeys",
+        "n|type|public.auth_passkeys",
+        "n|rel|public.auth_passkeys_pkey",
+        "n|rel|public.auth_passkeys_credential_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "auth_two_factors"
+      ],
+      "writes": [
+        "s|tbl|public.auth_two_factors",
+        "n|tbl|public.auth_two_factors",
+        "e|tbl|public.auth_two_factors",
+        "n|rel|public.auth_two_factors",
+        "n|type|public.auth_two_factors",
+        "n|rel|public.auth_two_factors_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_campaigns"
+      ],
+      "writes": [
+        "s|tbl|public.broadcasts_campaigns",
+        "n|tbl|public.broadcasts_campaigns",
+        "e|tbl|public.broadcasts_campaigns",
+        "n|rel|public.broadcasts_campaigns",
+        "n|type|public.broadcasts_campaigns",
+        "n|rel|public.broadcasts_campaigns_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_deliveries"
+      ],
+      "writes": [
+        "s|tbl|public.broadcasts_deliveries",
+        "n|tbl|public.broadcasts_deliveries",
+        "e|tbl|public.broadcasts_deliveries",
+        "n|rel|public.broadcasts_deliveries",
+        "n|type|public.broadcasts_deliveries",
+        "n|rel|public.broadcasts_deliveries_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_groups"
+      ],
+      "writes": [
+        "s|tbl|public.broadcasts_groups",
+        "n|tbl|public.broadcasts_groups",
+        "e|tbl|public.broadcasts_groups",
+        "n|rel|public.broadcasts_groups",
+        "n|type|public.broadcasts_groups",
+        "n|rel|public.broadcasts_groups_pkey",
+        "n|rel|public.broadcasts_groups_name_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_members"
+      ],
+      "writes": [
+        "s|tbl|public.broadcasts_members",
+        "n|tbl|public.broadcasts_members",
+        "e|tbl|public.broadcasts_members",
+        "n|rel|public.broadcasts_members",
+        "n|type|public.broadcasts_members",
+        "n|rel|public.broadcasts_members_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_unsubscribed"
+      ],
+      "writes": [
+        "s|tbl|public.broadcasts_unsubscribed",
+        "n|tbl|public.broadcasts_unsubscribed",
+        "e|tbl|public.broadcasts_unsubscribed",
+        "n|rel|public.broadcasts_unsubscribed",
+        "n|type|public.broadcasts_unsubscribed",
+        "n|rel|public.broadcasts_unsubscribed_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "pages_documents"
+      ],
+      "writes": [
+        "s|tbl|public.pages_documents",
+        "n|tbl|public.pages_documents",
+        "e|tbl|public.pages_documents",
+        "n|rel|public.pages_documents",
+        "n|type|public.pages_documents",
+        "n|rel|public.pages_documents_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "privacy_erasure_requests"
+      ],
+      "writes": [
+        "s|tbl|public.privacy_erasure_requests",
+        "n|tbl|public.privacy_erasure_requests",
+        "e|tbl|public.privacy_erasure_requests",
+        "n|rel|public.privacy_erasure_requests",
+        "n|type|public.privacy_erasure_requests",
+        "n|rel|public.privacy_erasure_requests_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "sessions",
+        "second_step_verified"
+      ],
+      "writes": [
+        "s|col|public.sessions.second_step_verified",
+        "n|col|public.sessions.second_step_verified",
+        "e|col|public.sessions.second_step_verified"
+      ],
+      "reads": [
+        "n|tbl|public.sessions",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "two_factor_enabled"
+      ],
+      "writes": [
+        "s|col|public.users.two_factor_enabled",
+        "n|col|public.users.two_factor_enabled",
+        "e|col|public.users.two_factor_enabled"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "accounts_invitations",
+        "imported_courses"
+      ],
+      "writes": [
+        "s|col|public.accounts_invitations.imported_courses",
+        "n|col|public.accounts_invitations.imported_courses",
+        "e|col|public.accounts_invitations.imported_courses"
+      ],
+      "reads": [
+        "n|tbl|public.accounts_invitations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "auth_passkeys",
+        "auth_passkeys_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.auth_passkeys_user_id_index",
+        "n|idx|public.auth_passkeys_user_id_index",
+        "e|idx|public.auth_passkeys_user_id_index",
+        "n|rel|public.auth_passkeys_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.auth_passkeys",
+        "n|sch|public",
+        "n|col|public.auth_passkeys.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "auth_two_factors",
+        "auth_two_factors_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.auth_two_factors_user_id_index",
+        "n|idx|public.auth_two_factors_user_id_index",
+        "e|idx|public.auth_two_factors_user_id_index",
+        "n|rel|public.auth_two_factors_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.auth_two_factors",
+        "n|sch|public",
+        "n|col|public.auth_two_factors.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "auth_two_factors",
+        "auth_two_factors_secret_index"
+      ],
+      "writes": [
+        "s|idx|public.auth_two_factors_secret_index",
+        "n|idx|public.auth_two_factors_secret_index",
+        "e|idx|public.auth_two_factors_secret_index",
+        "n|rel|public.auth_two_factors_secret_index"
+      ],
+      "reads": [
+        "n|tbl|public.auth_two_factors",
+        "n|sch|public",
+        "n|col|public.auth_two_factors.secret"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "broadcasts_deliveries",
+        "broadcasts_deliveries_campaign_id_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.broadcasts_deliveries_campaign_id_user_id_index",
+        "n|idx|public.broadcasts_deliveries_campaign_id_user_id_index",
+        "e|idx|public.broadcasts_deliveries_campaign_id_user_id_index",
+        "n|rel|public.broadcasts_deliveries_campaign_id_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.broadcasts_deliveries",
+        "n|sch|public",
+        "n|col|public.broadcasts_deliveries.campaign_id",
+        "n|col|public.broadcasts_deliveries.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "broadcasts_deliveries",
+        "broadcasts_deliveries_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.broadcasts_deliveries_user_id_index",
+        "n|idx|public.broadcasts_deliveries_user_id_index",
+        "e|idx|public.broadcasts_deliveries_user_id_index",
+        "n|rel|public.broadcasts_deliveries_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.broadcasts_deliveries",
+        "n|sch|public",
+        "n|col|public.broadcasts_deliveries.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "broadcasts_members",
+        "broadcasts_members_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.broadcasts_members_user_id_index",
+        "n|idx|public.broadcasts_members_user_id_index",
+        "e|idx|public.broadcasts_members_user_id_index",
+        "n|rel|public.broadcasts_members_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.broadcasts_members",
+        "n|sch|public",
+        "n|col|public.broadcasts_members.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "auth_passkeys"
+      ],
+      "writes": [
+        "s|fk|public.auth_passkeys.auth_passkeys_user_id_users_id_fkey",
+        "n|fk|public.auth_passkeys.auth_passkeys_user_id_users_id_fkey",
+        "e|fk|public.auth_passkeys.auth_passkeys_user_id_users_id_fkey",
+        "n|con|public.auth_passkeys.auth_passkeys_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.auth_passkeys",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.auth_passkeys.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "auth_two_factors"
+      ],
+      "writes": [
+        "s|fk|public.auth_two_factors.auth_two_factors_user_id_users_id_fkey",
+        "n|fk|public.auth_two_factors.auth_two_factors_user_id_users_id_fkey",
+        "e|fk|public.auth_two_factors.auth_two_factors_user_id_users_id_fkey",
+        "n|con|public.auth_two_factors.auth_two_factors_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.auth_two_factors",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.auth_two_factors.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_deliveries"
+      ],
+      "writes": [
+        "s|fk|public.broadcasts_deliveries.broadcasts_deliveries_campaign_id_broadcasts_campaigns_id_fkey",
+        "n|fk|public.broadcasts_deliveries.broadcasts_deliveries_campaign_id_broadcasts_campaigns_id_fkey",
+        "e|fk|public.broadcasts_deliveries.broadcasts_deliveries_campaign_id_broadcasts_campaigns_id_fkey",
+        "n|con|public.broadcasts_deliveries.broadcasts_deliveries_campaign_id_broadcasts_campaigns_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.broadcasts_deliveries",
+        "n|sch|public",
+        "n|tbl|public.broadcasts_campaigns",
+        "n|sch|public",
+        "n|col|public.broadcasts_deliveries.campaign_id",
+        "n|col|public.broadcasts_campaigns.id",
+        "e|uniqueness|public.broadcasts_campaigns.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_deliveries"
+      ],
+      "writes": [
+        "s|fk|public.broadcasts_deliveries.broadcasts_deliveries_user_id_users_id_fkey",
+        "n|fk|public.broadcasts_deliveries.broadcasts_deliveries_user_id_users_id_fkey",
+        "e|fk|public.broadcasts_deliveries.broadcasts_deliveries_user_id_users_id_fkey",
+        "n|con|public.broadcasts_deliveries.broadcasts_deliveries_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.broadcasts_deliveries",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.broadcasts_deliveries.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_members"
+      ],
+      "writes": [
+        "s|fk|public.broadcasts_members.broadcasts_members_group_id_broadcasts_groups_id_fkey",
+        "n|fk|public.broadcasts_members.broadcasts_members_group_id_broadcasts_groups_id_fkey",
+        "e|fk|public.broadcasts_members.broadcasts_members_group_id_broadcasts_groups_id_fkey",
+        "n|con|public.broadcasts_members.broadcasts_members_group_id_broadcasts_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.broadcasts_members",
+        "n|sch|public",
+        "n|tbl|public.broadcasts_groups",
+        "n|sch|public",
+        "n|col|public.broadcasts_members.group_id",
+        "n|col|public.broadcasts_groups.id",
+        "e|uniqueness|public.broadcasts_groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_members"
+      ],
+      "writes": [
+        "s|fk|public.broadcasts_members.broadcasts_members_user_id_users_id_fkey",
+        "n|fk|public.broadcasts_members.broadcasts_members_user_id_users_id_fkey",
+        "e|fk|public.broadcasts_members.broadcasts_members_user_id_users_id_fkey",
+        "n|con|public.broadcasts_members.broadcasts_members_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.broadcasts_members",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.broadcasts_members.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "broadcasts_unsubscribed"
+      ],
+      "writes": [
+        "s|fk|public.broadcasts_unsubscribed.broadcasts_unsubscribed_user_id_users_id_fkey",
+        "n|fk|public.broadcasts_unsubscribed.broadcasts_unsubscribed_user_id_users_id_fkey",
+        "e|fk|public.broadcasts_unsubscribed.broadcasts_unsubscribed_user_id_users_id_fkey",
+        "n|con|public.broadcasts_unsubscribed.broadcasts_unsubscribed_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.broadcasts_unsubscribed",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.broadcasts_unsubscribed.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "privacy_erasure_requests"
+      ],
+      "writes": [
+        "s|fk|public.privacy_erasure_requests.privacy_erasure_requests_user_id_users_id_fkey",
+        "n|fk|public.privacy_erasure_requests.privacy_erasure_requests_user_id_users_id_fkey",
+        "e|fk|public.privacy_erasure_requests.privacy_erasure_requests_user_id_users_id_fkey",
+        "n|con|public.privacy_erasure_requests.privacy_erasure_requests_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.privacy_erasure_requests",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.privacy_erasure_requests.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "auth_passkeys",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "auth_two_factors",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "broadcasts_campaigns",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "broadcasts_deliveries",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "broadcasts_groups",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "broadcasts_members",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "broadcasts_unsubscribed",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "pages_documents",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "privacy_erasure_requests",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "public_key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "credential_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "counter",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "device_type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "backed_up",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "transports",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "aaguid",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sessions",
+        "name": "second_step_verified",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "secret",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "backup_codes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "verified",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "failed_verification_count",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "locked_until",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "users",
+        "name": "two_factor_enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "accounts_invitations",
+        "name": "imported_courses",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_campaigns",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_campaigns",
+        "name": "locale",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_campaigns",
+        "name": "subject",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_campaigns",
+        "name": "body",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_campaigns",
+        "name": "audience",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_campaigns",
+        "name": "starts_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_campaigns",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_deliveries",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_deliveries",
+        "name": "campaign_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_deliveries",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_deliveries",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_groups",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_groups",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_members",
+        "name": "group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_members",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_unsubscribed",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pages_documents",
+        "name": "slug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pages_documents",
+        "name": "locale",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pages_documents",
+        "name": "revision",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pages_documents",
+        "name": "draft",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pages_documents",
+        "name": "published",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pages_documents",
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "privacy_erasure_requests",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "privacy_erasure_requests",
+        "name": "requested_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "auth_passkeys_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "auth_two_factors_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "auth_two_factors_secret_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "secret",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_deliveries",
+        "name": "broadcasts_deliveries_campaign_id_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "campaign_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_deliveries",
+        "name": "broadcasts_deliveries_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_members",
+        "name": "broadcasts_members_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "auth_passkeys_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "auth_two_factors_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_deliveries",
+        "name": "broadcasts_deliveries_campaign_id_broadcasts_campaigns_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "campaign_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "broadcasts_campaigns",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_deliveries",
+        "name": "broadcasts_deliveries_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_members",
+        "name": "broadcasts_members_group_id_broadcasts_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "group_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "broadcasts_groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_members",
+        "name": "broadcasts_members_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_unsubscribed",
+        "name": "broadcasts_unsubscribed_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "privacy_erasure_requests",
+        "name": "privacy_erasure_requests_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_members",
+        "name": "broadcasts_members_pkey",
+        "columns": [
+          "group_id",
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pages_documents",
+        "name": "pages_documents_pkey",
+        "columns": [
+          "slug",
+          "locale"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "auth_passkeys_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_two_factors",
+        "name": "auth_two_factors_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_campaigns",
+        "name": "broadcasts_campaigns_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_deliveries",
+        "name": "broadcasts_deliveries_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_groups",
+        "name": "broadcasts_groups_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_unsubscribed",
+        "name": "broadcasts_unsubscribed_pkey",
+        "columns": [
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "privacy_erasure_requests",
+        "name": "privacy_erasure_requests_pkey",
+        "columns": [
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "auth_passkeys",
+        "name": "auth_passkeys_credential_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "credential_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "broadcasts_groups",
+        "name": "broadcasts_groups_name_key",
+        "nameExplicit": false,
+        "columns": [
+          "name"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

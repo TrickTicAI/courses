@@ -1,0 +1,46 @@
+{
+  "close": "סגירה",
+  "openMenu": "פתיחת התפריט",
+  "more": "עוד",
+  "breadcrumb": "נתיב ניווט",
+  "pagination": "מעבר בין עמודים",
+  "previous": "הקודם",
+  "next": "הבא",
+  "page": "עמוד {page}",
+  "pageOf": "עמוד {page} מתוך {count}",
+  "morePages": "עמודים נוספים",
+  "noResults": "אין כאן עדיין כלום",
+  "loading": "טוען",
+  "upload": {
+    "drop": "אפשר לגרור קובץ לכאן או",
+    "choose": "לבחור קובץ",
+    "limits": "{types} · עד {size}",
+    "remove": "הסרת {name}",
+    "tooLarge": "{name} גדול מ־{size}",
+    "wrongType": "{name} אינו מסוג קובץ מותר"
+  },
+  "video": {
+    "play": "ניגון הסרטון",
+    "privacy": "מתנגן מ־{provider}"
+  },
+  "steps": {
+    "progress": "שלב {current} מתוך {total}",
+    "done": "הושלם",
+    "review": "סקירת השלבים"
+  },
+  "nav": {
+    "main": "ראשי",
+    "account": "חשבון",
+    "skip": "דילוג לתוכן",
+    "language": "שפה",
+    "theme": "ערכת צבעים"
+  },
+  "toast": {
+    "close": "סגירת ההודעה"
+  },
+  "surfaces": {
+    "moreAbout": "מידע על {title}",
+    "preview": "כך זה ייראה",
+    "search": "חיפוש"
+  }
+}

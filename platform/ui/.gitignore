@@ -1,0 +1,5 @@
+gallery/out/
+gallery/.next/
+gallery/next-env.d.ts
+test-results/
+gallery/AGENTS.md

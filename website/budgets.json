@@ -1,0 +1,12 @@
+{
+  "_comment": "Compressed bytes and requests a first visit downloads (no cache, before scrolling), per page. Byte and request budgets, not timings, so host load cannot make them flaky. Measured 2026-12-06: home 162 kB / 18 requests (old screenshots), docs pages 54-58 kB / 10 requests.",
+  "pages": {
+    "": { "bytes": 260000, "requests": 22 },
+    "he/": { "bytes": 260000, "requests": 22 },
+    "compare/": { "bytes": 90000, "requests": 12 },
+    "changelog/": { "bytes": 90000, "requests": 12 },
+    "docs/": { "bytes": 90000, "requests": 12 },
+    "docs/guide/payments/": { "bytes": 90000, "requests": 12 }
+  },
+  "htmlBytesPerPage": 160000
+}

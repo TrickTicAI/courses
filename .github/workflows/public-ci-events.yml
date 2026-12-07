@@ -1,0 +1,12 @@
+# Install in .github/workflows/ when enabling CI in the public repository.
+name: Public contributor events
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions: {contents: read}
+jobs:
+  public-ci:
+    permissions: {contents: read, security-events: write}
+    uses: ./.github/workflows/public-ci.yml

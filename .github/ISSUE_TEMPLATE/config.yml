@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/TrickTicAI/courses/security/advisories/new
+    about: Please report security problems privately, as SECURITY.md describes. Do not open a public issue.
+  - name: Security policy
+    url: https://github.com/TrickTicAI/courses/blob/main/SECURITY.md
+    about: What to include in a report and which versions are supported.
+  - name: Documentation
+    url: https://github.com/TrickTicAI/courses/blob/main/docs/README.md
+    about: Install, setup, payments, e-mail, languages and operations guides.

@@ -1,0 +1,6 @@
+services:
+  app:
+    ports:
+      - host_ip: ${BIND_ADDRESS:?}
+        published: "${APP_PORT:?}"
+        target: ${APP_PORT:?}

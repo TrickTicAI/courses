@@ -1,0 +1,24 @@
+{
+  "name": "@courses/web",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TrickTicAI/courses.git",
+    "directory": "apps/web"
+  },
+  "homepage": "https://github.com/TrickTicAI/courses/tree/main/apps/web#readme",
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_OPTIONS=\"--require=$(pwd)/../../scripts/socket-peer.cjs\" next dev",
+    "build": "next build --webpack"
+  },
+  "dependencies": {
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "next-intl": "catalog:",
+    "hono": "catalog:",
+    "@platform/ui": "workspace:*"
+  }
+}

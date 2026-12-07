@@ -1,0 +1,137 @@
+/* A light touch of the product's look (docs/design/direction.md): its teal brand on a
+   neutral grey canvas with white cards, system fonts to stay fast. */
+:root {
+  --sl-color-accent-low: #daf8f1;
+  --sl-color-accent: #0f7b6c;
+  --sl-color-accent-high: #00473e;
+  --sl-color-white: #111113;
+  --sl-color-gray-1: #232326;
+  --sl-color-gray-2: #3a3a3f;
+  --sl-color-gray-3: #55555c;
+  --sl-color-gray-4: #8c8c94;
+  --sl-color-gray-5: #d4d4d8;
+  --sl-color-gray-6: #ededf0;
+  --sl-color-gray-7: #f8f8f8;
+  --sl-color-black: #ffffff;
+  --sl-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Hebrew', Arial, sans-serif;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 16px rgb(0 0 0 / 0.04);
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #0d352f;
+  --sl-color-accent: #49a696;
+  --sl-color-accent-high: #c3efe6;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #ececef;
+  --sl-color-gray-2: #c9c9cf;
+  --sl-color-gray-3: #9d9da6;
+  --sl-color-gray-4: #6b6b73;
+  --sl-color-gray-5: #3f3f46;
+  --sl-color-gray-6: #26262b;
+  --sl-color-black: #111113;
+  --card-shadow: none;
+}
+
+/* Home page */
+.hero .yt-cta,
+.yt-button {
+  background: #cc0000 !important;
+  border-color: #cc0000 !important;
+  color: #fff !important;
+}
+.hero .yt-cta:hover,
+.yt-button:hover {
+  background: #a30000 !important;
+}
+.shot {
+  margin: 0;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--sl-color-gray-5);
+  box-shadow: var(--card-shadow);
+}
+.shot figcaption {
+  margin-top: 0.5rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+.home-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.home-card {
+  padding: 1.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  background: var(--sl-color-black);
+  box-shadow: var(--card-shadow);
+}
+.home-card img {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.home-card h3 {
+  margin-top: 0.5rem;
+  font-size: var(--sl-text-lg);
+}
+.home-card p {
+  margin-top: 0.25rem;
+  color: var(--sl-color-gray-2);
+}
+.gallery {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+.status {
+  padding: 1rem 1.25rem;
+  border-inline-start: 4px solid var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+  border-radius: 0.5rem;
+}
+
+/* "Follow along" at the end of every page */
+.follow {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+.follow h2 {
+  font-size: var(--sl-text-2xl);
+  color: var(--sl-color-white);
+  margin: 0;
+}
+.follow p {
+  margin: 0.5rem auto 1rem;
+  max-width: 36rem;
+  color: var(--sl-color-gray-2);
+}
+.yt-button {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Starlight shows "Ctrl K" inside the search button, which makes its visible text differ
+   from its name "Search" (WCAG 2.5.3). The shortcut still works and is announced through
+   aria-keyshortcuts. */
+site-search button[data-open-modal] > kbd {
+  display: none !important;
+}
+table:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+/* Starlight spaces Markdown siblings apart; grid items are spaced by the grid gap instead. */
+.sl-markdown-content :is(.home-grid, .gallery) > * {
+  margin-top: 0;
+}

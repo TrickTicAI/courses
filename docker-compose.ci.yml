@@ -1,0 +1,54 @@
+# The browser container hosts the Stripe test double (tests/browser/billing.spec.ts) on this
+# private network; only the fixed dummy key sk_test_courses_fixture ever talks to it.
+x-test-payments: &test-payments
+  NODE_EXTRA_CA_CERTS: /tmp/test-smtp.crt
+  COURSES_TEST_STRIPE_ORIGIN: http://stripe-fixture:4242
+services:
+  app:
+    ports: !reset []
+    volumes:
+      - ${TC_MAIL_FIXTURE_DIR}/cert.pem:/tmp/test-smtp.crt:ro
+    environment:
+      <<: *test-payments
+      SETUP_CODE: ${SETUP_CODE:-}
+    networks:
+      default:
+        aliases: [courses.test]
+  worker:
+    volumes:
+      - ${TC_MAIL_FIXTURE_DIR}/cert.pem:/tmp/test-smtp.crt:ro
+    environment: *test-payments
+  integration:
+    image: ${COMPOSE_PROJECT_NAME}-tests
+    build: {context: ., dockerfile: docker/Dockerfile, target: build}
+    environment:
+      TEST_DATABASE_URL: postgres://courses:local-courses@postgres:5432/courses
+    # Each test file clones a database on the same Postgres instance. Bound concurrent clones and drops.
+    command: ["pnpm","test:integration","--maxWorkers=2","--reporter=default","--reporter=junit","--outputFile.junit=/tmp/ci-results/junit.xml"]
+  browser:
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    working_dir: /workspace
+    environment:
+      # Forward localhost inside the browser container to the app on this private network.
+      APP_URL: http://localhost:3000
+      E2E_UPSTREAM: app:3000
+      SETUP_CODE: ${SETUP_CODE:-}
+      E2E_OWNER_EMAIL: ${E2E_OWNER_EMAIL:-}
+      E2E_OWNER_PASSWORD: ${E2E_OWNER_PASSWORD:-}
+      DATABASE_URL: postgres://courses:local-courses@postgres:5432/courses
+      CI: "true"
+      PLAYWRIGHT_JUNIT_OUTPUT_FILE: /tmp/ci-results/junit.xml
+      TC_SMTP_CERT: /tmp/test-smtp.crt
+      TC_SMTP_KEY: /tmp/test-smtp.key
+      TC_SMTP_HOST: stripe-fixture
+      TC_SMTP_BIND: 0.0.0.0
+      STRIPE_FIXTURE_HOST: 0.0.0.0
+      STRIPE_FIXTURE_PORT: "4242"
+    networks:
+      default:
+        aliases: [stripe-fixture]
+    volumes:
+      - .:/workspace:ro
+      - ${TC_MAIL_FIXTURE_DIR}/cert.pem:/tmp/test-smtp.crt:ro
+      - ${TC_MAIL_FIXTURE_DIR}/key.pem:/tmp/test-smtp.key:ro
+    command: ["node","node_modules/@playwright/test/cli.js","test","--output=/tmp/results","--reporter=list,junit"]

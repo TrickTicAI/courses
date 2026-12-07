@@ -1,0 +1,3 @@
+.public-tab-spacer {
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+}

@@ -1,0 +1,54 @@
+x-runtime: &runtime
+  image: ${COMPOSE_PROJECT_NAME:-courses}-runtime
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    target: app
+  environment:
+    DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+    APP_URL: ${APP_URL:?Set APP_URL}
+    SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY}
+  init: true
+  volumes: [media:/var/lib/courses/media]
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-courses}
+      POSTGRES_USER: ${POSTGRES_USER:-courses}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-courses}
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+  migrate:
+    <<: *runtime
+    depends_on:
+      postgres: {condition: service_healthy}
+    command: ["node","dist/migrate.mjs"]
+  worker:
+    <<: *runtime
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    command: ["node","dist/worker.mjs"]
+    healthcheck:
+      test: ["CMD","node","-e","process.exit(Date.now()-Number(require('fs').readFileSync('/tmp/courses-worker-health','utf8'))<60000?0:1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  app:
+    <<: *runtime
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      worker: {condition: service_healthy}
+    ports: ["127.0.0.1:${APP_PORT:-3000}:3000"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000/api/health/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+volumes:
+  pgdata: {}
+  media: {}

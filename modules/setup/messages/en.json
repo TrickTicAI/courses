@@ -1,0 +1,141 @@
+{
+  "stepDone": "Done",
+  "title": "First-run setup",
+  "page": {
+    "title": "Set up your school",
+    "description": "Claim this installation and configure your school."
+  },
+  "steps": {
+    "account": {
+      "title": "Your account",
+      "hint": "Claim the school",
+      "heading": "Your account",
+      "lead": "Create the owner's account."
+    },
+    "school": {
+      "title": "Your school",
+      "hint": "Name, logo, colour",
+      "heading": "Name your school",
+      "lead": "Its name, logo and colour appear on every page. You can change them any time.",
+      "previewCaption": "What learners will see"
+    },
+    "region": {
+      "title": "Languages",
+      "hint": "And currency",
+      "heading": "Languages and currency",
+      "lead": "Choose the languages your pages are offered in and the currency for prices.",
+      "communityLanguages": "More languages, translated by the community"
+    },
+    "signup": {
+      "title": "Sign-up",
+      "hint": "Who can join",
+      "heading": "Who can join",
+      "subtitle": "Choose how people sign up for your school."
+    },
+    "email": {
+      "title": "Email",
+      "hint": "How mail is sent",
+      "heading": "Connect email",
+      "subtitle": "Connect an SMTP provider so your school can send email."
+    },
+    "payments": {
+      "title": "Payments",
+      "hint": "Grow or Stripe",
+      "heading": "Connect payments",
+      "lead": "Choose how learners pay. You can skip this and start with free courses."
+    },
+    "google": {
+      "title": "Google",
+      "hint": "Optional sign-in",
+      "heading": "Google sign-in",
+      "lead": "Add this address to Google Cloud, then enter your app credentials.",
+      "consoleHelp": "Create a web OAuth client in Google Cloud. Paste this address in the <term></term> field."
+    },
+    "finish": {
+      "title": "Finish",
+      "hint": "Open the school",
+      "heading": "Ready to open",
+      "lead": "Everything can be changed later in Settings."
+    }
+  },
+  "claim": {
+    "title": "Claim this school",
+    "lead": "Enter the setup code the installer printed and create the owner's account.",
+    "submit": "Create the owner account",
+    "noCode": "The setup code is missing",
+    "noCodeText": "This installation was started without a setup code. Set SETUP_CODE in its environment (the installer does this) and restart it, then open this page again.",
+    "code": "Setup code",
+    "codeText": "Printed by the installer. It works once.",
+    "codeMissing": "Enter the setup code.",
+    "name": "Your name",
+    "nameMissing": "Enter your name.",
+    "email": "Your email",
+    "emailLocked": "Use the owner address given to the installer.",
+    "emailMissing": "Enter your email address.",
+    "emailInvalid": "Enter a valid email address.",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "passwordMissing": "Choose a password.",
+    "passwordShort": "Use at least 8 characters.",
+    "working": "Creating the owner account"
+  },
+  "resume": {
+    "title": "Continue the setup",
+    "lead": "This school is claimed. Sign in as its owner to finish setting it up.",
+    "submit": "Sign in and continue",
+    "notOwner": "This account is not the owner",
+    "notOwnerText": "Sign in with the owner's account to continue.",
+    "email": "Email",
+    "emailMissing": "Enter your email address.",
+    "password": "Password",
+    "passwordMissing": "Enter your password."
+  },
+  "back": "Back",
+  "continue": "Continue",
+  "skip": "Skip for now",
+  "save": "Save",
+  "saveContinue": "Save and continue",
+  "finish": {
+    "submit": "Open the school",
+    "connected": "Connected",
+    "later": "Set up later",
+    "lock": "Setup closes for good",
+    "lockText": "Opening the school permanently closes this setup wizard.",
+    "done": "Your school is open",
+    "summary": "Your school",
+    "connections": "Connections",
+    "via": "Connected with {name}",
+    "setUp": "Set up",
+    "currency": "Currency",
+    "notChosen": "Not chosen yet",
+    "choose": "Choose"
+  },
+  "payments": {
+    "recommended": "Recommended",
+    "connected": "Connected",
+    "choose": "Use {name}",
+    "chosen": "{name} chosen",
+    "grow": {
+      "name": "Grow",
+      "line": "Israeli payment pages, in shekels.",
+      "a": "Israeli cards on Grow's payment page",
+      "b": "For prices in shekels (ILS)",
+      "userId": "Merchant user ID",
+      "pageCode": "Payment page code",
+      "where": "Shown in your Grow business account.",
+      "sandbox": "Sandbox (test payments)",
+      "sandboxText": "Take test payments in Grow's sandbox; turn it off to take real payments.",
+      "userIdMissing": "Enter the merchant user ID.",
+      "pageCodeMissing": "Enter the payment page code.",
+      "connectedTitle": "Grow is connected",
+      "connectedText": "Saving again replaces the stored codes.",
+      "saving": "Saving"
+    },
+    "stripe": {
+      "name": "Stripe",
+      "line": "Card payments from anywhere.",
+      "a": "Cards and wallets worldwide",
+      "b": "Subscriptions and any currency"
+    }
+  }
+}

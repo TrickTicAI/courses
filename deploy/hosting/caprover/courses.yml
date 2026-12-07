@@ -1,0 +1,57 @@
+captainVersion: 4
+services:
+  $$cap_appname-db:
+    image: postgres:18.7-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+    environment:
+      POSTGRES_DB: courses
+      POSTGRES_USER: courses
+      POSTGRES_PASSWORD: $$cap_db
+    volumes: ['$$cap_appname-db-data:/var/lib/postgresql']
+    caproverExtra:
+      notExposeAsWebApp: 'true'
+  $$cap_appname-worker:
+    image: $$cap_image
+    command: ['/bin/sh', '-ec', 'node dist/migrate.mjs && exec node dist/worker.mjs']
+    # The same volume as the app: it converts the videos the app stages there.
+    volumes: ['$$cap_appname-media:/var/lib/courses/media']
+    environment:
+      DATABASE_URL: postgres://courses:$$cap_db@$$cap_appname-db:5432/courses
+      SECRET_KEY: $$cap_secret
+      APP_URL: https://$$cap_appname.$$cap_root_domain
+      COURSES_STORAGE_PATH: /var/lib/courses/media
+    caproverExtra:
+      notExposeAsWebApp: 'true'
+  $$cap_appname:
+    image: $$cap_image
+    command: ['/bin/sh', '-ec', 'node dist/migrate.mjs && exec node --require ./socket-peer.cjs apps/web/server.js']
+    volumes: ['$$cap_appname-media:/var/lib/courses/media']
+    environment:
+      DATABASE_URL: postgres://courses:$$cap_db@$$cap_appname-db:5432/courses
+      SECRET_KEY: $$cap_secret
+      SETUP_CODE: $$cap_code
+      APP_URL: https://$$cap_appname.$$cap_root_domain
+      COURSES_STORAGE_PATH: /var/lib/courses/media
+    caproverExtra:
+      containerHttpPort: '3000'
+caproverOneClickApp:
+  displayName: TrickTic Courses
+  description: Your own course platform with a private worker and database.
+  variables:
+    - id: $$cap_image
+      label: Verified Courses image available to this server
+      validRegex: '/^\S+$/'
+    - id: $$cap_db
+      label: Database password
+      defaultValue: $$cap_gen_random_hex(32)
+      validRegex: '/^[a-zA-Z0-9]+$/'
+    - id: $$cap_secret
+      label: School encryption key
+      defaultValue: $$cap_gen_random_hex(64)
+      validRegex: '/^[a-zA-Z0-9]{32,}$/'
+    - id: $$cap_code
+      label: One-time setup code
+      defaultValue: $$cap_gen_random_hex(32)
+      validRegex: '/^[a-zA-Z0-9]{24,}$/'
+  instructions:
+    start: Save the generated setup code privately before deploying.
+    end: Enable HTTPS for the app. Open /en/setup and enter your saved setup code. Keep the app and its worker on the same server; they share the uploads volume.

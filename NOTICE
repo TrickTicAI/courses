@@ -1,0 +1,10 @@
+TrickTic Courses
+Copyright 2026 TrickTicAI and contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party software and assets that are distributed
+under their own licences. Production npm dependencies are listed with their
+licences by `pnpm licenses list --prod -r`. Bundled fonts, pictures and icons
+are described in docs/design/assets.md, and the certificate font licence is in
+modules/courses/assets/FONT-LICENSE.txt.

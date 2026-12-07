@@ -1,0 +1,4299 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "99889c32-f2dc-4c8b-b83e-4569927653fb",
+  "prevIds": [
+    "cf105c92-ab26-423b-b6ca-b66b9477c370"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "access_tokens"
+      ],
+      "writes": [
+        "s|tbl|public.access_tokens",
+        "n|tbl|public.access_tokens",
+        "e|tbl|public.access_tokens",
+        "n|rel|public.access_tokens",
+        "n|type|public.access_tokens",
+        "n|rel|public.access_tokens_pkey",
+        "n|rel|public.access_tokens_digest_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ai_writing_usage"
+      ],
+      "writes": [
+        "s|tbl|public.ai_writing_usage",
+        "n|tbl|public.ai_writing_usage",
+        "e|tbl|public.ai_writing_usage",
+        "n|rel|public.ai_writing_usage",
+        "n|type|public.ai_writing_usage",
+        "n|rel|public.ai_writing_usage_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_affiliates"
+      ],
+      "writes": [
+        "s|tbl|public.billing_affiliates",
+        "n|tbl|public.billing_affiliates",
+        "e|tbl|public.billing_affiliates",
+        "n|rel|public.billing_affiliates",
+        "n|type|public.billing_affiliates",
+        "n|rel|public.billing_affiliates_pkey",
+        "n|rel|public.billing_affiliates_code_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_commissions"
+      ],
+      "writes": [
+        "s|tbl|public.billing_commissions",
+        "n|tbl|public.billing_commissions",
+        "e|tbl|public.billing_commissions",
+        "n|rel|public.billing_commissions",
+        "n|type|public.billing_commissions",
+        "n|rel|public.billing_commissions_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_document_numbers"
+      ],
+      "writes": [
+        "s|tbl|public.billing_document_numbers",
+        "n|tbl|public.billing_document_numbers",
+        "e|tbl|public.billing_document_numbers",
+        "n|rel|public.billing_document_numbers",
+        "n|type|public.billing_document_numbers",
+        "n|rel|public.billing_document_numbers_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_documents"
+      ],
+      "writes": [
+        "s|tbl|public.billing_documents",
+        "n|tbl|public.billing_documents",
+        "e|tbl|public.billing_documents",
+        "n|rel|public.billing_documents",
+        "n|type|public.billing_documents",
+        "n|rel|public.billing_documents_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_offer_courses"
+      ],
+      "writes": [
+        "s|tbl|public.billing_offer_courses",
+        "n|tbl|public.billing_offer_courses",
+        "e|tbl|public.billing_offer_courses",
+        "n|rel|public.billing_offer_courses",
+        "n|type|public.billing_offer_courses",
+        "n|rel|public.billing_offer_courses_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_offers"
+      ],
+      "writes": [
+        "s|tbl|public.billing_offers",
+        "n|tbl|public.billing_offers",
+        "e|tbl|public.billing_offers",
+        "n|rel|public.billing_offers",
+        "n|type|public.billing_offers",
+        "n|rel|public.billing_offers_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_order_courses"
+      ],
+      "writes": [
+        "s|tbl|public.billing_order_courses",
+        "n|tbl|public.billing_order_courses",
+        "e|tbl|public.billing_order_courses",
+        "n|rel|public.billing_order_courses",
+        "n|type|public.billing_order_courses",
+        "n|rel|public.billing_order_courses_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_payouts"
+      ],
+      "writes": [
+        "s|tbl|public.billing_payouts",
+        "n|tbl|public.billing_payouts",
+        "e|tbl|public.billing_payouts",
+        "n|rel|public.billing_payouts",
+        "n|type|public.billing_payouts",
+        "n|rel|public.billing_payouts_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_plans"
+      ],
+      "writes": [
+        "s|tbl|public.billing_plans",
+        "n|tbl|public.billing_plans",
+        "e|tbl|public.billing_plans",
+        "n|rel|public.billing_plans",
+        "n|type|public.billing_plans",
+        "n|rel|public.billing_plans_pkey",
+        "n|rel|public.billing_plans_subscription_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_recovery_optouts"
+      ],
+      "writes": [
+        "s|tbl|public.billing_recovery_optouts",
+        "n|tbl|public.billing_recovery_optouts",
+        "e|tbl|public.billing_recovery_optouts",
+        "n|rel|public.billing_recovery_optouts",
+        "n|type|public.billing_recovery_optouts",
+        "n|rel|public.billing_recovery_optouts_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "storage_objects"
+      ],
+      "writes": [
+        "s|tbl|public.storage_objects",
+        "n|tbl|public.storage_objects",
+        "e|tbl|public.storage_objects",
+        "n|rel|public.storage_objects",
+        "n|type|public.storage_objects",
+        "n|rel|public.storage_objects_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "video_course_settings"
+      ],
+      "writes": [
+        "s|tbl|public.video_course_settings",
+        "n|tbl|public.video_course_settings",
+        "e|tbl|public.video_course_settings",
+        "n|rel|public.video_course_settings",
+        "n|type|public.video_course_settings",
+        "n|rel|public.video_course_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "video_resume_positions"
+      ],
+      "writes": [
+        "s|tbl|public.video_resume_positions",
+        "n|tbl|public.video_resume_positions",
+        "e|tbl|public.video_resume_positions",
+        "n|rel|public.video_resume_positions",
+        "n|type|public.video_resume_positions",
+        "n|rel|public.video_resume_positions_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "video_assets"
+      ],
+      "writes": [
+        "s|tbl|public.video_assets",
+        "n|tbl|public.video_assets",
+        "e|tbl|public.video_assets",
+        "n|rel|public.video_assets",
+        "n|type|public.video_assets",
+        "n|rel|public.video_assets_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "webhook_attempts"
+      ],
+      "writes": [
+        "s|tbl|public.webhook_attempts",
+        "n|tbl|public.webhook_attempts",
+        "e|tbl|public.webhook_attempts",
+        "n|rel|public.webhook_attempts",
+        "n|type|public.webhook_attempts",
+        "n|rel|public.webhook_attempts_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "webhook_deliveries"
+      ],
+      "writes": [
+        "s|tbl|public.webhook_deliveries",
+        "n|tbl|public.webhook_deliveries",
+        "e|tbl|public.webhook_deliveries",
+        "n|rel|public.webhook_deliveries",
+        "n|type|public.webhook_deliveries",
+        "n|rel|public.webhook_deliveries_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "webhook_subscriptions"
+      ],
+      "writes": [
+        "s|tbl|public.webhook_subscriptions",
+        "n|tbl|public.webhook_subscriptions",
+        "e|tbl|public.webhook_subscriptions",
+        "n|rel|public.webhook_subscriptions",
+        "n|type|public.webhook_subscriptions",
+        "n|rel|public.webhook_subscriptions_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "grow_contact"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.grow_contact",
+        "n|col|public.billing_payments.grow_contact",
+        "e|col|public.billing_payments.grow_contact"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "grow_process_token"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.grow_process_token",
+        "n|col|public.billing_payments.grow_process_token",
+        "e|col|public.billing_payments.grow_process_token"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "provider"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.provider",
+        "n|col|public.billing_payments.provider",
+        "e|col|public.billing_payments.provider"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "tax_mode"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.tax_mode",
+        "n|col|public.billing_payments.tax_mode",
+        "e|col|public.billing_payments.tax_mode"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "tax_behavior"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.tax_behavior",
+        "n|col|public.billing_payments.tax_behavior",
+        "e|col|public.billing_payments.tax_behavior"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "tax_minor"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.tax_minor",
+        "n|col|public.billing_payments.tax_minor",
+        "e|col|public.billing_payments.tax_minor"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "quoted_minor"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.quoted_minor",
+        "n|col|public.billing_payments.quoted_minor",
+        "e|col|public.billing_payments.quoted_minor"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "affiliate_id"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.affiliate_id",
+        "n|col|public.billing_payments.affiliate_id",
+        "e|col|public.billing_payments.affiliate_id"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "commission_bps"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.commission_bps",
+        "n|col|public.billing_payments.commission_bps",
+        "e|col|public.billing_payments.commission_bps"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "recovery_token"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.recovery_token",
+        "n|col|public.billing_payments.recovery_token",
+        "e|col|public.billing_payments.recovery_token"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "recovery_sent_at"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.recovery_sent_at",
+        "n|col|public.billing_payments.recovery_sent_at",
+        "e|col|public.billing_payments.recovery_sent_at"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "recovered_from"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.recovered_from",
+        "n|col|public.billing_payments.recovered_from",
+        "e|col|public.billing_payments.recovered_from"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "offer_id"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.offer_id",
+        "n|col|public.billing_payments.offer_id",
+        "e|col|public.billing_payments.offer_id"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "plan_order_id"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.plan_order_id",
+        "n|col|public.billing_payments.plan_order_id",
+        "e|col|public.billing_payments.plan_order_id"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "stripe_invoice_id"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.stripe_invoice_id",
+        "n|col|public.billing_payments.stripe_invoice_id",
+        "e|col|public.billing_payments.stripe_invoice_id"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "kind"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.kind",
+        "n|col|public.billing_payments.kind",
+        "e|col|public.billing_payments.kind"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "interval"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.interval",
+        "n|col|public.billing_payments.interval",
+        "e|col|public.billing_payments.interval"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "instalments"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.instalments",
+        "n|col|public.billing_payments.instalments",
+        "e|col|public.billing_payments.instalments"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "billing_payments",
+        "all_courses"
+      ],
+      "writes": [
+        "s|col|public.billing_payments.all_courses",
+        "n|col|public.billing_payments.all_courses",
+        "e|col|public.billing_payments.all_courses"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "courses_asset_files",
+        "data"
+      ],
+      "writes": [
+        "s|colprop|public.courses_asset_files.data.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.courses_asset_files",
+        "n|sch|public",
+        "n|col|public.courses_asset_files.data"
+      ],
+      "sqlHash": "f4772f219bf8a5dd"
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_payments"
+      ],
+      "writes": [
+        "s|uq|public.billing_payments.billing_payments_recovery_token_key",
+        "n|uq|public.billing_payments.billing_payments_recovery_token_key",
+        "e|uq|public.billing_payments.billing_payments_recovery_token_key",
+        "n|con|public.billing_payments.billing_payments_recovery_token_key",
+        "n|rel|public.billing_payments_recovery_token_key"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public",
+        "n|col|public.billing_payments.recovery_token"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_payments"
+      ],
+      "writes": [
+        "s|uq|public.billing_payments.billing_payments_stripe_invoice_id_key",
+        "n|uq|public.billing_payments.billing_payments_stripe_invoice_id_key",
+        "e|uq|public.billing_payments.billing_payments_stripe_invoice_id_key",
+        "n|con|public.billing_payments.billing_payments_stripe_invoice_id_key",
+        "n|rel|public.billing_payments_stripe_invoice_id_key"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public",
+        "n|col|public.billing_payments.stripe_invoice_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "access_tokens",
+        "access_tokens_owner_id_index"
+      ],
+      "writes": [
+        "s|idx|public.access_tokens_owner_id_index",
+        "n|idx|public.access_tokens_owner_id_index",
+        "e|idx|public.access_tokens_owner_id_index",
+        "n|rel|public.access_tokens_owner_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.access_tokens",
+        "n|sch|public",
+        "n|col|public.access_tokens.owner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "billing_documents",
+        "billing_documents_order_id_kind_credited_through_index"
+      ],
+      "writes": [
+        "s|idx|public.billing_documents_order_id_kind_credited_through_index",
+        "n|idx|public.billing_documents_order_id_kind_credited_through_index",
+        "e|idx|public.billing_documents_order_id_kind_credited_through_index",
+        "n|rel|public.billing_documents_order_id_kind_credited_through_index"
+      ],
+      "reads": [
+        "n|tbl|public.billing_documents",
+        "n|sch|public",
+        "n|col|public.billing_documents.order_id",
+        "n|col|public.billing_documents.kind",
+        "n|col|public.billing_documents.credited_through"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "billing_payouts",
+        "billing_payouts_affiliate_id_reference_index"
+      ],
+      "writes": [
+        "s|idx|public.billing_payouts_affiliate_id_reference_index",
+        "n|idx|public.billing_payouts_affiliate_id_reference_index",
+        "e|idx|public.billing_payouts_affiliate_id_reference_index",
+        "n|rel|public.billing_payouts_affiliate_id_reference_index"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payouts",
+        "n|sch|public",
+        "n|col|public.billing_payouts.affiliate_id",
+        "n|col|public.billing_payouts.reference"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "webhook_attempts",
+        "webhook_attempts_delivery_id_at_index"
+      ],
+      "writes": [
+        "s|idx|public.webhook_attempts_delivery_id_at_index",
+        "n|idx|public.webhook_attempts_delivery_id_at_index",
+        "e|idx|public.webhook_attempts_delivery_id_at_index",
+        "n|rel|public.webhook_attempts_delivery_id_at_index"
+      ],
+      "reads": [
+        "n|tbl|public.webhook_attempts",
+        "n|sch|public",
+        "n|col|public.webhook_attempts.delivery_id",
+        "n|col|public.webhook_attempts.at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "webhook_deliveries",
+        "webhook_deliveries_endpoint_id_created_at_index"
+      ],
+      "writes": [
+        "s|idx|public.webhook_deliveries_endpoint_id_created_at_index",
+        "n|idx|public.webhook_deliveries_endpoint_id_created_at_index",
+        "e|idx|public.webhook_deliveries_endpoint_id_created_at_index",
+        "n|rel|public.webhook_deliveries_endpoint_id_created_at_index"
+      ],
+      "reads": [
+        "n|tbl|public.webhook_deliveries",
+        "n|sch|public",
+        "n|col|public.webhook_deliveries.endpoint_id",
+        "n|col|public.webhook_deliveries.created_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "access_tokens"
+      ],
+      "writes": [
+        "s|fk|public.access_tokens.access_tokens_owner_id_users_id_fkey",
+        "n|fk|public.access_tokens.access_tokens_owner_id_users_id_fkey",
+        "e|fk|public.access_tokens.access_tokens_owner_id_users_id_fkey",
+        "n|con|public.access_tokens.access_tokens_owner_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.access_tokens",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.access_tokens.owner_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_affiliates"
+      ],
+      "writes": [
+        "s|fk|public.billing_affiliates.billing_affiliates_user_id_users_id_fkey",
+        "n|fk|public.billing_affiliates.billing_affiliates_user_id_users_id_fkey",
+        "e|fk|public.billing_affiliates.billing_affiliates_user_id_users_id_fkey",
+        "n|con|public.billing_affiliates.billing_affiliates_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_affiliates",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.billing_affiliates.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_commissions"
+      ],
+      "writes": [
+        "s|fk|public.billing_commissions.billing_commissions_order_id_orders_id_fkey",
+        "n|fk|public.billing_commissions.billing_commissions_order_id_orders_id_fkey",
+        "e|fk|public.billing_commissions.billing_commissions_order_id_orders_id_fkey",
+        "n|con|public.billing_commissions.billing_commissions_order_id_orders_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_commissions",
+        "n|sch|public",
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|col|public.billing_commissions.order_id",
+        "n|col|public.orders.id",
+        "e|uniqueness|public.orders.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_commissions"
+      ],
+      "writes": [
+        "s|fk|public.billing_commissions.billing_commissions_affiliate_id_users_id_fkey",
+        "n|fk|public.billing_commissions.billing_commissions_affiliate_id_users_id_fkey",
+        "e|fk|public.billing_commissions.billing_commissions_affiliate_id_users_id_fkey",
+        "n|con|public.billing_commissions.billing_commissions_affiliate_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_commissions",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.billing_commissions.affiliate_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_documents"
+      ],
+      "writes": [
+        "s|fk|public.billing_documents.billing_documents_order_id_orders_id_fkey",
+        "n|fk|public.billing_documents.billing_documents_order_id_orders_id_fkey",
+        "e|fk|public.billing_documents.billing_documents_order_id_orders_id_fkey",
+        "n|con|public.billing_documents.billing_documents_order_id_orders_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_documents",
+        "n|sch|public",
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|col|public.billing_documents.order_id",
+        "n|col|public.orders.id",
+        "e|uniqueness|public.orders.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_offer_courses"
+      ],
+      "writes": [
+        "s|fk|public.billing_offer_courses.billing_offer_courses_offer_id_billing_offers_id_fkey",
+        "n|fk|public.billing_offer_courses.billing_offer_courses_offer_id_billing_offers_id_fkey",
+        "e|fk|public.billing_offer_courses.billing_offer_courses_offer_id_billing_offers_id_fkey",
+        "n|con|public.billing_offer_courses.billing_offer_courses_offer_id_billing_offers_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_offer_courses",
+        "n|sch|public",
+        "n|tbl|public.billing_offers",
+        "n|sch|public",
+        "n|col|public.billing_offer_courses.offer_id",
+        "n|col|public.billing_offers.id",
+        "e|uniqueness|public.billing_offers.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_offer_courses"
+      ],
+      "writes": [
+        "s|fk|public.billing_offer_courses.billing_offer_courses_course_id_courses_id_fkey",
+        "n|fk|public.billing_offer_courses.billing_offer_courses_course_id_courses_id_fkey",
+        "e|fk|public.billing_offer_courses.billing_offer_courses_course_id_courses_id_fkey",
+        "n|con|public.billing_offer_courses.billing_offer_courses_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_offer_courses",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.billing_offer_courses.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_order_courses"
+      ],
+      "writes": [
+        "s|fk|public.billing_order_courses.billing_order_courses_order_id_orders_id_fkey",
+        "n|fk|public.billing_order_courses.billing_order_courses_order_id_orders_id_fkey",
+        "e|fk|public.billing_order_courses.billing_order_courses_order_id_orders_id_fkey",
+        "n|con|public.billing_order_courses.billing_order_courses_order_id_orders_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_order_courses",
+        "n|sch|public",
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|col|public.billing_order_courses.order_id",
+        "n|col|public.orders.id",
+        "e|uniqueness|public.orders.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_order_courses"
+      ],
+      "writes": [
+        "s|fk|public.billing_order_courses.billing_order_courses_course_id_courses_id_fkey",
+        "n|fk|public.billing_order_courses.billing_order_courses_course_id_courses_id_fkey",
+        "e|fk|public.billing_order_courses.billing_order_courses_course_id_courses_id_fkey",
+        "n|con|public.billing_order_courses.billing_order_courses_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_order_courses",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.billing_order_courses.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_payments"
+      ],
+      "writes": [
+        "s|fk|public.billing_payments.billing_payments_affiliate_id_users_id_fkey",
+        "n|fk|public.billing_payments.billing_payments_affiliate_id_users_id_fkey",
+        "e|fk|public.billing_payments.billing_payments_affiliate_id_users_id_fkey",
+        "n|con|public.billing_payments.billing_payments_affiliate_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.billing_payments.affiliate_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_payouts"
+      ],
+      "writes": [
+        "s|fk|public.billing_payouts.billing_payouts_affiliate_id_users_id_fkey",
+        "n|fk|public.billing_payouts.billing_payouts_affiliate_id_users_id_fkey",
+        "e|fk|public.billing_payouts.billing_payouts_affiliate_id_users_id_fkey",
+        "n|con|public.billing_payouts.billing_payouts_affiliate_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payouts",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.billing_payouts.affiliate_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_payouts"
+      ],
+      "writes": [
+        "s|fk|public.billing_payouts.billing_payouts_actor_id_users_id_fkey",
+        "n|fk|public.billing_payouts.billing_payouts_actor_id_users_id_fkey",
+        "e|fk|public.billing_payouts.billing_payouts_actor_id_users_id_fkey",
+        "n|con|public.billing_payouts.billing_payouts_actor_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payouts",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.billing_payouts.actor_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_plans"
+      ],
+      "writes": [
+        "s|fk|public.billing_plans.billing_plans_order_id_orders_id_fkey",
+        "n|fk|public.billing_plans.billing_plans_order_id_orders_id_fkey",
+        "e|fk|public.billing_plans.billing_plans_order_id_orders_id_fkey",
+        "n|con|public.billing_plans.billing_plans_order_id_orders_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_plans",
+        "n|sch|public",
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|col|public.billing_plans.order_id",
+        "n|col|public.orders.id",
+        "e|uniqueness|public.orders.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "video_course_settings"
+      ],
+      "writes": [
+        "s|fk|public.video_course_settings.video_course_settings_course_id_courses_id_fkey",
+        "n|fk|public.video_course_settings.video_course_settings_course_id_courses_id_fkey",
+        "e|fk|public.video_course_settings.video_course_settings_course_id_courses_id_fkey",
+        "n|con|public.video_course_settings.video_course_settings_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.video_course_settings",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.video_course_settings.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "video_resume_positions"
+      ],
+      "writes": [
+        "s|fk|public.video_resume_positions.video_resume_positions_video_id_video_assets_id_fkey",
+        "n|fk|public.video_resume_positions.video_resume_positions_video_id_video_assets_id_fkey",
+        "e|fk|public.video_resume_positions.video_resume_positions_video_id_video_assets_id_fkey",
+        "n|con|public.video_resume_positions.video_resume_positions_video_id_video_assets_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.video_resume_positions",
+        "n|sch|public",
+        "n|tbl|public.video_assets",
+        "n|sch|public",
+        "n|col|public.video_resume_positions.video_id",
+        "n|col|public.video_assets.id",
+        "e|uniqueness|public.video_assets.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "video_resume_positions"
+      ],
+      "writes": [
+        "s|fk|public.video_resume_positions.video_resume_positions_user_id_users_id_fkey",
+        "n|fk|public.video_resume_positions.video_resume_positions_user_id_users_id_fkey",
+        "e|fk|public.video_resume_positions.video_resume_positions_user_id_users_id_fkey",
+        "n|con|public.video_resume_positions.video_resume_positions_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.video_resume_positions",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.video_resume_positions.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "video_assets"
+      ],
+      "writes": [
+        "s|fk|public.video_assets.video_assets_lesson_id_lessons_id_fkey",
+        "n|fk|public.video_assets.video_assets_lesson_id_lessons_id_fkey",
+        "e|fk|public.video_assets.video_assets_lesson_id_lessons_id_fkey",
+        "n|con|public.video_assets.video_assets_lesson_id_lessons_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.video_assets",
+        "n|sch|public",
+        "n|tbl|public.lessons",
+        "n|sch|public",
+        "n|col|public.video_assets.lesson_id",
+        "n|col|public.lessons.id",
+        "e|uniqueness|public.lessons.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "webhook_attempts"
+      ],
+      "writes": [
+        "s|fk|public.webhook_attempts.webhook_attempts_delivery_id_webhook_deliveries_id_fkey",
+        "n|fk|public.webhook_attempts.webhook_attempts_delivery_id_webhook_deliveries_id_fkey",
+        "e|fk|public.webhook_attempts.webhook_attempts_delivery_id_webhook_deliveries_id_fkey",
+        "n|con|public.webhook_attempts.webhook_attempts_delivery_id_webhook_deliveries_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.webhook_attempts",
+        "n|sch|public",
+        "n|tbl|public.webhook_deliveries",
+        "n|sch|public",
+        "n|col|public.webhook_attempts.delivery_id",
+        "n|col|public.webhook_deliveries.id",
+        "e|uniqueness|public.webhook_deliveries.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "webhook_deliveries"
+      ],
+      "writes": [
+        "s|fk|public.webhook_deliveries.webhook_deliveries_endpoint_id_webhook_subscriptions_id_fkey",
+        "n|fk|public.webhook_deliveries.webhook_deliveries_endpoint_id_webhook_subscriptions_id_fkey",
+        "e|fk|public.webhook_deliveries.webhook_deliveries_endpoint_id_webhook_subscriptions_id_fkey",
+        "n|con|public.webhook_deliveries.webhook_deliveries_endpoint_id_webhook_subscriptions_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.webhook_deliveries",
+        "n|sch|public",
+        "n|tbl|public.webhook_subscriptions",
+        "n|sch|public",
+        "n|col|public.webhook_deliveries.endpoint_id",
+        "n|col|public.webhook_subscriptions.id",
+        "e|uniqueness|public.webhook_subscriptions.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "access_tokens",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "ai_writing_usage",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_affiliates",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_commissions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_document_numbers",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_documents",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_offer_courses",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_offers",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_order_courses",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_payouts",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_plans",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_recovery_optouts",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "storage_objects",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "video_course_settings",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "video_resume_positions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "video_assets",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "webhook_attempts",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "webhook_deliveries",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "webhook_subscriptions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "owner_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "digest",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "permissions",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "last_used_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "revoked_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ai_writing_usage",
+        "name": "month",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ai_writing_usage",
+        "name": "requests",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ai_writing_usage",
+        "name": "tokens",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_affiliates",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_affiliates",
+        "name": "code",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_commissions",
+        "name": "order_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_commissions",
+        "name": "affiliate_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_commissions",
+        "name": "amount_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_commissions",
+        "name": "earned_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_commissions",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_document_numbers",
+        "name": "series",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_document_numbers",
+        "name": "last",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "number",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "order_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "credited_through",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "invoice_number",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "issued_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "seller_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "seller_address",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "seller_tax_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "buyer",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "locale",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "net_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "tax_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "total_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offer_courses",
+        "name": "offer_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offer_courses",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "amount_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "interval",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "instalments",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "all_courses",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "published",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_order_courses",
+        "name": "order_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_order_courses",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "grow_contact",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "grow_process_token",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "provider",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'stripe'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "tax_mode",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'manual'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "tax_behavior",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'inclusive'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "tax_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "quoted_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "affiliate_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "commission_bps",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "recovery_token",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "recovery_sent_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "recovered_from",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "offer_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "plan_order_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "stripe_invoice_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'course'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "interval",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "instalments",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "all_courses",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "affiliate_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "actor_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "amount_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "reference",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "order_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "subscription_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "customer_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "paid_through",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "cancel_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "ended_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "state_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "paid_count",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "keep_access",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_recovery_optouts",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "storage_objects",
+        "name": "key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "storage_objects",
+        "name": "backend",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "storage_objects",
+        "name": "size",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "storage_objects",
+        "name": "digest",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "storage_objects",
+        "name": "previous",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_course_settings",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_course_settings",
+        "name": "watermark",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_resume_positions",
+        "name": "video_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_resume_positions",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_resume_positions",
+        "name": "seconds",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "lesson_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "provider",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "remote",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "size",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "offset",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "progress",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "captions",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_attempts",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_attempts",
+        "name": "delivery_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_attempts",
+        "name": "at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_attempts",
+        "name": "http_status",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_attempts",
+        "name": "response",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "endpoint_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "event_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "event",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "data",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_subscriptions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_subscriptions",
+        "name": "url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_subscriptions",
+        "name": "events",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_subscriptions",
+        "name": "secret",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_subscriptions",
+        "name": "enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "access_tokens_owner_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "owner_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "billing_documents_order_id_kind_credited_through_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "order_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "kind",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "credited_through",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "billing_payouts_affiliate_id_reference_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "affiliate_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "reference",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_attempts",
+        "name": "webhook_attempts_delivery_id_at_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "delivery_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "webhook_deliveries_endpoint_id_created_at_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "endpoint_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "access_tokens_owner_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "owner_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_affiliates",
+        "name": "billing_affiliates_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_commissions",
+        "name": "billing_commissions_order_id_orders_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "order_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "orders",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_commissions",
+        "name": "billing_commissions_affiliate_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "affiliate_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "billing_documents_order_id_orders_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "order_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "orders",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offer_courses",
+        "name": "billing_offer_courses_offer_id_billing_offers_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "offer_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "billing_offers",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offer_courses",
+        "name": "billing_offer_courses_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_order_courses",
+        "name": "billing_order_courses_order_id_orders_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "order_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "orders",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_order_courses",
+        "name": "billing_order_courses_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_affiliate_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "affiliate_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "billing_payouts_affiliate_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "affiliate_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "billing_payouts_actor_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "actor_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "billing_plans_order_id_orders_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "order_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "orders",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_course_settings",
+        "name": "video_course_settings_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_resume_positions",
+        "name": "video_resume_positions_video_id_video_assets_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "video_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "video_assets",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_resume_positions",
+        "name": "video_resume_positions_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "video_assets_lesson_id_lessons_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "lesson_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "lessons",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_attempts",
+        "name": "webhook_attempts_delivery_id_webhook_deliveries_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "delivery_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "webhook_deliveries",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "webhook_deliveries_endpoint_id_webhook_subscriptions_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "endpoint_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "webhook_subscriptions",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offer_courses",
+        "name": "billing_offer_courses_pkey",
+        "columns": [
+          "offer_id",
+          "course_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_order_courses",
+        "name": "billing_order_courses_pkey",
+        "columns": [
+          "order_id",
+          "course_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_resume_positions",
+        "name": "video_resume_positions_pkey",
+        "columns": [
+          "video_id",
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "access_tokens_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ai_writing_usage",
+        "name": "ai_writing_usage_pkey",
+        "columns": [
+          "month"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_affiliates",
+        "name": "billing_affiliates_pkey",
+        "columns": [
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_commissions",
+        "name": "billing_commissions_pkey",
+        "columns": [
+          "order_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_document_numbers",
+        "name": "billing_document_numbers_pkey",
+        "columns": [
+          "series"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_documents",
+        "name": "billing_documents_pkey",
+        "columns": [
+          "number"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_offers",
+        "name": "billing_offers_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payouts",
+        "name": "billing_payouts_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "billing_plans_pkey",
+        "columns": [
+          "order_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_recovery_optouts",
+        "name": "billing_recovery_optouts_pkey",
+        "columns": [
+          "email"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "storage_objects",
+        "name": "storage_objects_pkey",
+        "columns": [
+          "key"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_course_settings",
+        "name": "video_course_settings_pkey",
+        "columns": [
+          "course_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "video_assets",
+        "name": "video_assets_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_attempts",
+        "name": "webhook_attempts_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "name": "webhook_deliveries_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "webhook_subscriptions",
+        "name": "webhook_subscriptions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "access_tokens",
+        "name": "access_tokens_digest_key",
+        "nameExplicit": false,
+        "columns": [
+          "digest"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_affiliates",
+        "name": "billing_affiliates_code_key",
+        "nameExplicit": false,
+        "columns": [
+          "code"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_recovery_token_key",
+        "nameExplicit": false,
+        "columns": [
+          "recovery_token"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_stripe_invoice_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "stripe_invoice_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_plans",
+        "name": "billing_plans_subscription_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "subscription_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"courses_asset_files\",\"data\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

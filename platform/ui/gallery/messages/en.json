@@ -1,0 +1,52 @@
+{
+  "gallery": {
+    "title": "Design system gallery",
+    "intro": "Every shared piece, the screen frame and four example screens, in English and Hebrew, light and dark.",
+    "components": "Components",
+    "frames": "Screen frame",
+    "screens": "Example screens",
+    "directions": "Visual directions",
+    "brand": "Brand colour",
+    "brandHint": "One colour restyles everything; shades and text colours are derived with AA contrast.",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "language": "Language",
+    "back": "Gallery",
+    "chosen": "Chosen",
+    "rejected": "Not chosen",
+    "groups": {
+      "actions": "Actions",
+      "forms": "Forms",
+      "overlays": "Overlays",
+      "feedback": "Feedback",
+      "navigation": "Navigation",
+      "data": "Data",
+      "content": "Content and media",
+      "brand": "Brand and tokens",
+      "surfaces": "Panels on the background"
+    },
+    "frameNames": {
+      "public": "Public header and footer",
+      "learner": "Signed-in learner",
+      "admin": "Admin with side navigation",
+      "wizard": "Setup wizard step",
+      "sign-in": "Sign-in page",
+      "error": "Error page",
+      "not-found": "Not found page"
+    },
+    "screenNames": {
+      "home": "Public home",
+      "course": "Course page",
+      "lesson": "Lesson page",
+      "admin-courses": "Admin list",
+      "admin-course-edit": "Admin form"
+    },
+    "directionNames": {
+      "daylight": "Daylight",
+      "editorial": "Editorial",
+      "clay": "Clay"
+    }
+  }
+}

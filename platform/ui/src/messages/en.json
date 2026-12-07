@@ -1,0 +1,46 @@
+{
+  "close": "Close",
+  "openMenu": "Open menu",
+  "more": "More",
+  "breadcrumb": "Breadcrumb",
+  "pagination": "Pagination",
+  "previous": "Previous",
+  "next": "Next",
+  "page": "Page {page}",
+  "pageOf": "Page {page} of {count}",
+  "morePages": "More pages",
+  "noResults": "Nothing here yet",
+  "loading": "Loading",
+  "upload": {
+    "drop": "Drag a file here or",
+    "choose": "choose a file",
+    "limits": "{types} · up to {size}",
+    "remove": "Remove {name}",
+    "tooLarge": "{name} is larger than {size}",
+    "wrongType": "{name} is not an allowed file type"
+  },
+  "video": {
+    "play": "Play video",
+    "privacy": "Plays from {provider}"
+  },
+  "steps": {
+    "progress": "Step {current} of {total}",
+    "done": "Done",
+    "review": "Review steps"
+  },
+  "nav": {
+    "main": "Main",
+    "account": "Account",
+    "skip": "Skip to content",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "toast": {
+    "close": "Dismiss"
+  },
+  "surfaces": {
+    "moreAbout": "About {title}",
+    "preview": "How it looks",
+    "search": "Search"
+  }
+}

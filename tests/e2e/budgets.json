@@ -1,0 +1,26 @@
+{
+  "$comment": "Load-time budgets enforced by tests/e2e/load-time.spec.ts on the production image. Times are medians. pictureRoutes show an uploaded picture as their main content and must paint it within pictureLargestContentfulPaintMs. firstLoadScriptKb: the launch target is 150 KB; Next.js 16 and React 19 alone take about 130 KB, so each audience has a ceiling just above what it loads today (see docs/performance/load-time.md); a change that grows past it fails.",
+  "publicResponseMs": 200,
+  "signedInResponseMs": 600,
+  "largestContentfulPaintMs": 2500,
+  "pictureLargestContentfulPaintMs": 2000,
+  "pictureRoutes": ["/courses/[slug]", "/p/[slug]"],
+  "interactionMs": 200,
+  "firstLoadScriptKb": {
+    "target": 150,
+    "ceiling": {
+      "visitor": 300,
+      "learner": 270,
+      "owner": 340
+    }
+  },
+  "dataRounds": 1,
+  "mobile": {
+    "cpuSlowdown": 4,
+    "latencyMs": 150,
+    "downloadKbps": 1600,
+    "uploadKbps": 750,
+    "referenceBenchmarkMs": 30,
+    "$comment": "cpuSlowdown applies to a machine that runs the benchmark in load-time.spec.ts in referenceBenchmarkMs; a slower or faster test machine gets a proportionally smaller or larger slowdown, so the phone is the same everywhere."
+  }
+}

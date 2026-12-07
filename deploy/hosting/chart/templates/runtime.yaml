@@ -1,0 +1,100 @@
+{{- /*
+The app stages uploads and videos under the media directory and the worker converts them from
+there, so both containers must see the same files even when S3 holds the finished objects.
+They run in one pod that mounts one claim: a ReadWriteOnce volume then always works, and the
+Recreate strategy releases it before the next pod starts.
+*/}}
+{{- $media := .Values.media }}
+{{- if not (or $media.existingClaim $media.size) }}
+{{- fail "media.size or media.existingClaim is required: uploads need a persistent volume" }}
+{{- end }}
+{{- if not $media.existingClaim }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-media
+spec:
+  accessModes: [{{ $media.accessMode | default "ReadWriteOnce" }}]
+  {{- with $media.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $media.size }}
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-app
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: {{ .Release.Name }}-app}
+  template:
+    metadata:
+      labels: {app: {{ .Release.Name }}-app}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        # The image runs as the node user (uid and gid 1000); let it write the claim.
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{ toYaml . | nindent 8 }}
+      {{- end }}
+      initContainers:
+        - name: migrate
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: [node, dist/migrate.mjs]
+          env: &bootstrap
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: {{ .Release.Name }}-bootstrap, key: DATABASE_URL}}
+            - name: SECRET_KEY
+              valueFrom: {secretKeyRef: {name: {{ .Release.Name }}-bootstrap, key: SECRET_KEY}}
+            - name: APP_URL
+              value: {{ .Values.appUrl | quote }}
+            - name: COURSES_STORAGE_PATH
+              value: /var/lib/courses/media
+      containers:
+        - name: app
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          env:
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: {{ .Release.Name }}-bootstrap, key: DATABASE_URL}}
+            - name: SECRET_KEY
+              valueFrom: {secretKeyRef: {name: {{ .Release.Name }}-bootstrap, key: SECRET_KEY}}
+            - name: SETUP_CODE
+              valueFrom: {secretKeyRef: {name: {{ .Release.Name }}-bootstrap, key: SETUP_CODE}}
+            - name: APP_URL
+              value: {{ .Values.appUrl | quote }}
+            - name: COURSES_STORAGE_PATH
+              value: /var/lib/courses/media
+          volumeMounts: &media [{name: media, mountPath: /var/lib/courses/media}]
+          readinessProbe:
+            httpGet: {path: /api/health/ready, port: 3000}
+        - name: worker
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: [node, dist/worker.mjs]
+          env: *bootstrap
+          volumeMounts: *media
+          readinessProbe:
+            exec:
+              command: [node, -e, "process.exit(Date.now()-Number(require('fs').readFileSync('/tmp/courses-worker-health'))<60000?0:1)"]
+            periodSeconds: 30
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: {{ $media.existingClaim | default (printf "%s-media" .Release.Name) }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  selector: {app: {{ .Release.Name }}-app}
+  ports: [{port: 3000, targetPort: 3000}]

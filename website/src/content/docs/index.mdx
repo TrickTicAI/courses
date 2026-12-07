@@ -1,0 +1,74 @@
+---
+title: TrickTic Courses
+description: A free, open-source course platform you run on your own server, in English and Hebrew.
+template: splash
+next: false
+prev: false
+tableOfContents: false
+editUrl: false
+pagefind: true
+hero:
+  title: Sell your courses from your own server
+  tagline: TrickTic Courses is a free, open-source course platform that you install and run yourself, in English and Hebrew, with right-to-left built in.
+  actions:
+    - text: Install it
+      link: docs/install/with-your-agent/
+      icon: right-arrow
+    - text: Watch on YouTube
+      link: https://www.youtube.com/@TrickTicAI
+      variant: secondary
+      icon: external
+      attrs:
+        class: yt-cta
+        rel: me noopener
+---
+
+import Screenshot from '../../components/Screenshot.astro';
+import Feature from '../../components/Feature.astro';
+
+<Screenshot name="home" lang="en" eager alt="A school's public home page: a header with the school's mark, a hero with its picture and the course cards." sizes="(min-width: 72rem) 68rem, 96vw" widths={[640, 1024, 1440]} />
+
+## Why run your own school
+
+<div class="home-grid">
+  <Feature art="payments" title="Your server, your payment account">
+    Free under Apache-2.0. Learners pay through your own Stripe or Grow account, so the money goes straight to you. One-off prices, bundles, and with Stripe memberships and instalments. There is no platform fee.
+  </Feature>
+  <Feature art="globe" title="Hebrew and right to left">
+    Every page, e-mail and certificate works in English and Hebrew, and course content can be written in both.
+  </Feature>
+  <Feature art="launch" title="Installed by your AI agent">
+    Your coding agent runs one command on a Linux server with Docker. You open the address it prints and finish in a setup wizard.
+  </Feature>
+  <Feature art="book" title="Courses, lessons and quizzes">
+    Sections and lessons with drafts and free previews, an autosaving editor, your own uploaded video or YouTube and Vimeo, quizzes and pass marks.
+  </Feature>
+  <Feature art="certificate" title="Certificates and live sessions">
+    PDF certificates with a public check page, live sessions with calendar files and reminders, and announcements.
+  </Feature>
+  <Feature art="people" title="Learners and roles">
+    Sign-up by anyone, by invitation or for buyers only; owner, admin and learner roles; a learner dashboard that resumes where they left off.
+  </Feature>
+</div>
+
+## See it
+
+<div class="gallery">
+  <Screenshot name="course" lang="en" alt="A course page with the cover, the buy panel and the chapter outline." caption="Course page" />
+  <Screenshot name="lesson" lang="en" alt="A lesson in the lesson player, with the course outline beside it." caption="Lesson player" />
+  <Screenshot name="learner-dashboard" lang="en" alt="The learner dashboard with continue learning and course progress." caption="Learner dashboard" />
+  <Screenshot name="owner-courses" lang="en" alt="The owner's course list in the admin area." caption="Your courses, as the owner" />
+  <Screenshot name="course-editor" lang="en" alt="The course editor with sections and lessons." caption="Course editor" />
+  <Screenshot name="payments" lang="en" alt="Payment settings in the admin area." caption="Payments" />
+  <Screenshot name="wizard-payments" lang="en" alt="The payments step of the setup wizard." caption="Setup wizard" />
+</div>
+
+## Where it stands
+
+<div class="status">
+
+TrickTic Courses is a young project, built in the open since 2026. Payments use your own **Stripe** or **Grow** (Israel) account. Neither has yet been tried by the maintainers against a live merchant account, and **Grow has not yet been tested against a live Grow account**. If you are an early user, please [report any problem](https://github.com/TrickTicAI/courses/issues) you meet. There is no mobile app; schools work in the browser on phones and computers.
+
+</div>
+
+[Compare it with hosted and self-hosted platforms](compare/), read the [changelog](changelog/) or start with [all documentation](docs/).

@@ -1,0 +1,31 @@
+{
+  "list_courses": "List courses, including drafts, in the chosen language.",
+  "read_course": "Read the curriculum, revision, price and editable quizzes.",
+  "create_course": "Create a draft course. The slug is its unique URL segment.",
+  "edit_course": "Update the title and description of a draft at the supplied revision.",
+  "save_section": "Create a draft section, or edit the named section by supplying sectionId.",
+  "save_lesson": "Create or edit a draft lesson in the selected section.",
+  "save_quiz": "Create or revise a quiz on a draft course. Include update to edit the existing quiz.",
+  "publish_course": "Publish a reviewed draft. Include publishLessons to publish all sections and lessons.",
+  "set_course_cover": "Upload a picture as the course cover, or remove the cover.",
+  "delete_course": "Permanently delete an eligible course after confirmation.",
+  "grant_enrolment": "Grant course access to an existing learner by email.",
+  "remove_enrolment": "Revoke the manual enrolment after confirmation.",
+  "list_invitations": "List invitations and expiry dates.",
+  "invite_learner": "Email a learner invitation for an optional course.",
+  "revoke_invitation": "Revoke an unused invitation after confirmation.",
+  "create_coupon": "Create a percentage or fixed amount discount.",
+  "set_course_price": "Set a course's price and currency, or make it free with an amount of 0.",
+  "list_orders": "Read a page of orders, newest first.",
+  "read_order": "Read an order and its payment history.",
+  "refund_order": "Request a full refund after explicit confirmation.",
+  "read_analytics": "Read revenue and learning metrics. Defaults to the past 30 days.",
+  "rename_school": "Change the school display name. Requires an owner token.",
+  "groups": {
+    "read": "Read",
+    "content": "Content",
+    "people": "People",
+    "selling": "Sales",
+    "settings": "Settings"
+  }
+}

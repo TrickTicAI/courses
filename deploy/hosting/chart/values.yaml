@@ -1,0 +1,15 @@
+# Tag a verified release image privately, or load it directly onto the nodes.
+image: courses-runtime:local
+imagePullPolicy: IfNotPresent
+imagePullSecrets: []
+appUrl: http://localhost:3000
+storage: 8Gi
+postgresImage: postgres:18.7-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+# Uploads, staged videos and conversions. The app and worker share one pod and this claim, so a
+# ReadWriteOnce volume works on any storage class. Name an existing claim to reuse your own volume.
+# Keep it even with S3 storage: videos are staged here before the worker converts them.
+media:
+  size: 20Gi
+  accessMode: ReadWriteOnce
+  storageClass: ""
+  existingClaim: ""

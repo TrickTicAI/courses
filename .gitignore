@@ -1,0 +1,37 @@
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build and framework output
+dist/
+.next/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Per-checkout tools and reports
+.local/
+
+# Local/editor state
+.DS_Store
+Thumbs.db
+.claude/
+
+# Bootstrap reference artifact, not part of the active app source.
+course-platform-docs-bootstrap/
+
+*.gen.ts
+playwright-report/
+test-results/
+
+__pycache__/

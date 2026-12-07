@@ -1,0 +1,98 @@
+{
+  "description": "Installation health, software updates and recent problems.",
+  "title": "System health",
+  "healthy": "Services are running",
+  "degraded": "Attention needed",
+  "services": "Installation",
+  "queue": "Background jobs",
+  "updates": "Software updates",
+  "errors": "Recent errors",
+  "bundle": "Download support file",
+  "version": "Running version",
+  "storageUse": "{used} of {total} GiB used",
+  "backupTime": "Last successful backup",
+  "backupFailure": "Backup failed",
+  "backupAlert": "Your school’s off-site backup needs attention",
+  "mailError": "Mail delivery failed",
+  "httpError": "The website could not complete a request",
+  "noErrors": "No recent errors recorded",
+  "unknown": "Reading unavailable. Check the service logs.",
+  "queued": "In the queue",
+  "failed": "Failed",
+  "retry": "Retry",
+  "retried": "Job queued again",
+  "stale": "This job is no longer available to retry.",
+  "privacy": "Once a day the worker requests the project’s release list from GitHub. The request includes no school name, account, version or usage data. GitHub sees the connecting IP address.",
+  "enabled": "Turn off update checks",
+  "disabled": "Turn on update checks",
+  "on": "Automatic checks on",
+  "off": "Automatic checks off",
+  "available": "Version {version} is available. Run this command from your installation directory.",
+  "unavailable": "The release list could not be read. The worker will try again tomorrow.",
+  "actionFailed": "The change could not be saved. Refresh and try again.",
+  "labels": {
+    "database": "Database",
+    "migrations": "Database updates",
+    "worker": "Background worker",
+    "mail": "Email delivery",
+    "storage": "Storage",
+    "backup": "Off-site backup"
+  },
+  "status": {
+    "database": {
+      "ok": "Connected",
+      "failed": "Connection failed. Check PostgreSQL and the database address."
+    },
+    "migrations": {
+      "ok": "Up to date",
+      "pending": "Update pending. Run the migration for the installed version."
+    },
+    "worker": {
+      "ok": "Processing jobs",
+      "stopped": "No recent heartbeat. Start the worker and inspect its logs."
+    },
+    "mail": {
+      "ok": "Last delivery succeeded",
+      "waiting": "Ready for a test message",
+      "unconfigured": "Email is not configured",
+      "failed": "Delivery failed. Check the mail settings and send a test message."
+    },
+    "storage": {
+      "ok": "Space available",
+      "full": "Less than 10% free. Expand the disk or move old backups."
+    },
+    "backup": {
+      "ok": "Last backup succeeded",
+      "waiting": "Waiting for the first backup",
+      "unconfigured": "Off-site backups are not configured",
+      "failed": "Backup failed. Check the store connection and run the off-site backup again.",
+      "overdue": "No successful backup in 36 hours. Check the backup timer and run it now."
+    }
+  },
+  "attention": "{count, plural, one {# check needs a look} other {# checks need a look}}",
+  "allGood": "All checks pass",
+  "versionLine": "Version",
+  "queuedDetail": "Jobs waiting to run",
+  "failedDetail": "Stopped with an error",
+  "disk": "Disk space",
+  "unknownShort": "Reading unavailable",
+  "percent": "{value}%",
+  "failedJobs": "Failed jobs",
+  "noFailed": "No failed jobs",
+  "noFailedText": "A job that fails shows here with a retry button.",
+  "noErrorsText": "Errors from the last 7 days show here.",
+  "autoChecks": "Check for new versions daily",
+  "problems": "Problems",
+  "noProblems": "Nothing failed lately",
+  "noProblemsText": "Failed jobs and errors from the last 7 days show here.",
+  "upToDate": "You are on version {version}.",
+  "storageStatus": {
+    "ok": "{free} free",
+    "full": "Only {free} free. Expand the disk or move old backups."
+  },
+  "otherChecks": "{count, plural, one {# more check} other {# more checks}}",
+  "usedWord": "used",
+  "freeOf": "{free} free of {total}.",
+  "jobs": "Background jobs",
+  "waiting": "{count, plural, =0 {No jobs are waiting to run.} one {<n>1</n> job is waiting to run.} other {<n>#</n> jobs are waiting to run.}}"
+}

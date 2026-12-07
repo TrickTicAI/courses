@@ -1,0 +1,7 @@
+# The website is its own pnpm root, outside the product workspace, so its
+# dependencies never touch the root pnpm-lock.yaml.
+packages: []
+
+allowBuilds:
+  esbuild: true
+  sharp: true

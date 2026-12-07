@@ -1,0 +1,53 @@
+packages:
+  - apps/*
+  - platform/*
+
+catalog:
+  '@pdf-lib/fontkit': 1.1.1
+  'bidi-js': 1.1.0
+  'postcss': 8.5.34
+  '@tailwindcss/postcss': 4.3.5
+  'selfsigned': 5.5.0
+  '@types/smtp-server': 3.5.13
+  'smtp-server': 3.21.7
+  '@dnd-kit/core': 6.3.1
+  '@dnd-kit/sortable': 10.0.0
+  '@hono/zod-openapi': 1.6.3
+  '@playwright/test': 1.65.1
+  '@tiptap/react': 3.35.1
+  '@tiptap/starter-kit': 3.35.1
+  '@types/node': 26.6.11
+  '@types/nodemailer': 8.0.2
+  '@types/pg': 8.23.1
+  '@types/react': 19.3.3
+  '@types/react-dom': 19.3.0
+  'better-auth': 1.7.29
+  'drizzle-kit': 1.0.0-rc.6
+  'drizzle-orm': 1.0.0-rc.6
+  'esbuild': 0.28.2
+  'eslint': 10.16.0
+  'hono': 4.13.23
+  'next': 16.4.6
+  'next-intl': 4.16.2
+  'nodemailer': 10.6.1
+  'pdf-lib': 1.17.1
+  'pg': 8.23.1
+  'pg-boss': 12.40.0
+  'react': 19.3.1
+  'react-dom': 19.3.1
+  'recharts': 3.11.3
+  'stripe': 23.2.0
+  'tailwindcss': 4.3.5
+  'tsx': 4.23.15
+  'typescript': 6.0.3
+  'typescript-eslint': 8.74.0
+  'vitest': 5.1.2
+  'zod': 4.6.7
+
+overrides:
+  'drizzle-orm': 'catalog:'
+allowBuilds:
+  esbuild: true
+  sharp: true
+  '@parcel/watcher': false
+  '@swc/core': false

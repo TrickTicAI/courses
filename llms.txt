@@ -1,0 +1,27 @@
+# TrickTic Courses
+
+> TrickTic Courses is a free, open-source (Apache-2.0), self-hosted course platform. It sells courses through Stripe Checkout with the school's own keys and serves English and Hebrew, including right-to-left layout, from one installation. It is installed with one command and configured in the browser.
+
+## Install and run a school
+
+- [Install with your agent](docs/install/with-your-agent.md): requirements, options, the pinned install command, the one-time setup code and the health check.
+- [Set up your school](docs/guide/setup.md): the setup wizard, settings, sign-up modes, Google sign-in and roles.
+- [Run your school](docs/guide/running-a-school.md): courses, lessons, quizzes, certificates, people, invitations, live sessions and announcements.
+- [Payments](docs/guide/payments.md): Stripe keys, the webhook at /api/billing/webhook, test mode, prices, coupons, refunds and manual access.
+- [E-mail](docs/guide/email.md): SMTP settings and the messages that are sent.
+- [Languages](docs/guide/languages.md): English and Hebrew, right to left, turning languages on and off.
+- [Operations](docs/operations/install.md): health, update, backup, restore, move and recover.
+
+- [Run your school with an agent](docs/agents/run-your-school.md) covers scoped tokens, MCP tools and AI-assisted writing.
+- [School API and webhooks](docs/api/school.md) includes request and verification examples.
+
+## Develop
+
+- [AGENTS.md](AGENTS.md): build, test, module contract, design system, languages and migrations.
+- [CONTRIBUTING.md](CONTRIBUTING.md): local setup, checks and pull requests.
+- [Platform architecture](docs/architecture/README.md) and [module contract](docs/architecture/modules.md).
+- [Documentation index](docs/README.md).
+
+## Optional
+
+- [TrickTicAI on YouTube](https://www.youtube.com/@TrickTicAI)

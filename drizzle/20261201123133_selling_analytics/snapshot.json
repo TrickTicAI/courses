@@ -1,0 +1,1634 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "ef2233f6-a24e-4155-b12f-d2d68676c769",
+  "prevIds": [
+    "ed27a26e-b372-4793-ae28-4727278ba3d0"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_events"
+      ],
+      "writes": [
+        "s|tbl|public.billing_events",
+        "n|tbl|public.billing_events",
+        "e|tbl|public.billing_events",
+        "n|rel|public.billing_events",
+        "n|type|public.billing_events",
+        "n|rel|public.billing_events_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_mail"
+      ],
+      "writes": [
+        "s|tbl|public.billing_mail",
+        "n|tbl|public.billing_mail",
+        "e|tbl|public.billing_mail",
+        "n|rel|public.billing_mail",
+        "n|type|public.billing_mail",
+        "n|rel|public.billing_mail_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_manual_grants"
+      ],
+      "writes": [
+        "s|tbl|public.billing_manual_grants",
+        "n|tbl|public.billing_manual_grants",
+        "e|tbl|public.billing_manual_grants",
+        "n|rel|public.billing_manual_grants",
+        "n|type|public.billing_manual_grants",
+        "n|rel|public.billing_manual_grants_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_payments"
+      ],
+      "writes": [
+        "s|tbl|public.billing_payments",
+        "n|tbl|public.billing_payments",
+        "e|tbl|public.billing_payments",
+        "n|rel|public.billing_payments",
+        "n|type|public.billing_payments",
+        "n|rel|public.billing_payments_pkey",
+        "n|rel|public.billing_payments_request_key_key",
+        "n|rel|public.billing_payments_session_id_key",
+        "n|rel|public.billing_payments_intent_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_prices"
+      ],
+      "writes": [
+        "s|tbl|public.billing_prices",
+        "n|tbl|public.billing_prices",
+        "e|tbl|public.billing_prices",
+        "n|rel|public.billing_prices",
+        "n|type|public.billing_prices",
+        "n|rel|public.billing_prices_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "coupons_codes"
+      ],
+      "writes": [
+        "s|tbl|public.coupons_codes",
+        "n|tbl|public.coupons_codes",
+        "e|tbl|public.coupons_codes",
+        "n|rel|public.coupons_codes",
+        "n|type|public.coupons_codes",
+        "n|rel|public.coupons_codes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "coupons_reservations"
+      ],
+      "writes": [
+        "s|tbl|public.coupons_reservations",
+        "n|tbl|public.coupons_reservations",
+        "e|tbl|public.coupons_reservations",
+        "n|rel|public.coupons_reservations",
+        "n|type|public.coupons_reservations",
+        "n|rel|public.coupons_reservations_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "billing_events",
+        "billing_events_order_id_occurred_at_index"
+      ],
+      "writes": [
+        "s|idx|public.billing_events_order_id_occurred_at_index",
+        "n|idx|public.billing_events_order_id_occurred_at_index",
+        "e|idx|public.billing_events_order_id_occurred_at_index",
+        "n|rel|public.billing_events_order_id_occurred_at_index"
+      ],
+      "reads": [
+        "n|tbl|public.billing_events",
+        "n|sch|public",
+        "n|col|public.billing_events.order_id",
+        "n|col|public.billing_events.occurred_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "billing_manual_grants",
+        "billing_manual_grants_course_id_index"
+      ],
+      "writes": [
+        "s|idx|public.billing_manual_grants_course_id_index",
+        "n|idx|public.billing_manual_grants_course_id_index",
+        "e|idx|public.billing_manual_grants_course_id_index",
+        "n|rel|public.billing_manual_grants_course_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.billing_manual_grants",
+        "n|sch|public",
+        "n|col|public.billing_manual_grants.course_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "billing_payments",
+        "billing_payments_paid_at_index"
+      ],
+      "writes": [
+        "s|idx|public.billing_payments_paid_at_index",
+        "n|idx|public.billing_payments_paid_at_index",
+        "e|idx|public.billing_payments_paid_at_index",
+        "n|rel|public.billing_payments_paid_at_index"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public",
+        "n|col|public.billing_payments.paid_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "billing_payments",
+        "billing_payments_coupon_code_index"
+      ],
+      "writes": [
+        "s|idx|public.billing_payments_coupon_code_index",
+        "n|idx|public.billing_payments_coupon_code_index",
+        "e|idx|public.billing_payments_coupon_code_index",
+        "n|rel|public.billing_payments_coupon_code_index"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public",
+        "n|col|public.billing_payments.coupon_code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "coupons_codes",
+        "coupons_codes_course_id_index"
+      ],
+      "writes": [
+        "s|idx|public.coupons_codes_course_id_index",
+        "n|idx|public.coupons_codes_course_id_index",
+        "e|idx|public.coupons_codes_course_id_index",
+        "n|rel|public.coupons_codes_course_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.coupons_codes",
+        "n|sch|public",
+        "n|col|public.coupons_codes.course_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "coupons_reservations",
+        "coupons_reservations_code_state_index"
+      ],
+      "writes": [
+        "s|idx|public.coupons_reservations_code_state_index",
+        "n|idx|public.coupons_reservations_code_state_index",
+        "e|idx|public.coupons_reservations_code_state_index",
+        "n|rel|public.coupons_reservations_code_state_index"
+      ],
+      "reads": [
+        "n|tbl|public.coupons_reservations",
+        "n|sch|public",
+        "n|col|public.coupons_reservations.code",
+        "n|col|public.coupons_reservations.state"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_events"
+      ],
+      "writes": [
+        "s|fk|public.billing_events.billing_events_order_id_orders_id_fkey",
+        "n|fk|public.billing_events.billing_events_order_id_orders_id_fkey",
+        "e|fk|public.billing_events.billing_events_order_id_orders_id_fkey",
+        "n|con|public.billing_events.billing_events_order_id_orders_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_events",
+        "n|sch|public",
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|col|public.billing_events.order_id",
+        "n|col|public.orders.id",
+        "e|uniqueness|public.orders.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_manual_grants"
+      ],
+      "writes": [
+        "s|fk|public.billing_manual_grants.billing_manual_grants_course_id_courses_id_fkey",
+        "n|fk|public.billing_manual_grants.billing_manual_grants_course_id_courses_id_fkey",
+        "e|fk|public.billing_manual_grants.billing_manual_grants_course_id_courses_id_fkey",
+        "n|con|public.billing_manual_grants.billing_manual_grants_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_manual_grants",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.billing_manual_grants.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_manual_grants"
+      ],
+      "writes": [
+        "s|fk|public.billing_manual_grants.billing_manual_grants_user_id_users_id_fkey",
+        "n|fk|public.billing_manual_grants.billing_manual_grants_user_id_users_id_fkey",
+        "e|fk|public.billing_manual_grants.billing_manual_grants_user_id_users_id_fkey",
+        "n|con|public.billing_manual_grants.billing_manual_grants_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_manual_grants",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.billing_manual_grants.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_payments"
+      ],
+      "writes": [
+        "s|fk|public.billing_payments.billing_payments_order_id_orders_id_fkey",
+        "n|fk|public.billing_payments.billing_payments_order_id_orders_id_fkey",
+        "e|fk|public.billing_payments.billing_payments_order_id_orders_id_fkey",
+        "n|con|public.billing_payments.billing_payments_order_id_orders_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_payments",
+        "n|sch|public",
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|col|public.billing_payments.order_id",
+        "n|col|public.orders.id",
+        "e|uniqueness|public.orders.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "billing_prices"
+      ],
+      "writes": [
+        "s|fk|public.billing_prices.billing_prices_course_id_courses_id_fkey",
+        "n|fk|public.billing_prices.billing_prices_course_id_courses_id_fkey",
+        "e|fk|public.billing_prices.billing_prices_course_id_courses_id_fkey",
+        "n|con|public.billing_prices.billing_prices_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.billing_prices",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.billing_prices.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "coupons_codes"
+      ],
+      "writes": [
+        "s|fk|public.coupons_codes.coupons_codes_course_id_courses_id_fkey",
+        "n|fk|public.coupons_codes.coupons_codes_course_id_courses_id_fkey",
+        "e|fk|public.coupons_codes.coupons_codes_course_id_courses_id_fkey",
+        "n|con|public.coupons_codes.coupons_codes_course_id_courses_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.coupons_codes",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.coupons_codes.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "coupons_reservations"
+      ],
+      "writes": [
+        "s|fk|public.coupons_reservations.coupons_reservations_order_id_orders_id_fkey",
+        "n|fk|public.coupons_reservations.coupons_reservations_order_id_orders_id_fkey",
+        "e|fk|public.coupons_reservations.coupons_reservations_order_id_orders_id_fkey",
+        "n|con|public.coupons_reservations.coupons_reservations_order_id_orders_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.coupons_reservations",
+        "n|sch|public",
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|col|public.coupons_reservations.order_id",
+        "n|col|public.orders.id",
+        "e|uniqueness|public.orders.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "coupons_reservations"
+      ],
+      "writes": [
+        "s|fk|public.coupons_reservations.coupons_reservations_code_coupons_codes_code_fkey",
+        "n|fk|public.coupons_reservations.coupons_reservations_code_coupons_codes_code_fkey",
+        "e|fk|public.coupons_reservations.coupons_reservations_code_coupons_codes_code_fkey",
+        "n|con|public.coupons_reservations.coupons_reservations_code_coupons_codes_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.coupons_reservations",
+        "n|sch|public",
+        "n|tbl|public.coupons_codes",
+        "n|sch|public",
+        "n|col|public.coupons_reservations.code",
+        "n|col|public.coupons_codes.code",
+        "e|uniqueness|public.coupons_codes.code"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_events",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_mail",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_manual_grants",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_payments",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "billing_prices",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "coupons_codes",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "coupons_reservations",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_events",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_events",
+        "name": "order_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_events",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_events",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_events",
+        "name": "occurred_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_mail",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_mail",
+        "name": "payload",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_mail",
+        "name": "sent_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_manual_grants",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_manual_grants",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_manual_grants",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_manual_grants",
+        "name": "active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "order_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "request_key",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "request_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "locale",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "test_mode",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "session_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "checkout_url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "intent_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "paid_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "disputed",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "reversed_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "original_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "coupon_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_prices",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_prices",
+        "name": "amount_minor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_prices",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "value",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "starts_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "ends_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "max_uses",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_reservations",
+        "name": "order_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_reservations",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_reservations",
+        "name": "state",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_events",
+        "name": "billing_events_order_id_occurred_at_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "order_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurred_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_manual_grants",
+        "name": "billing_manual_grants_course_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "course_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_paid_at_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "paid_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_coupon_code_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "coupon_code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "coupons_codes_course_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "course_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_reservations",
+        "name": "coupons_reservations_code_state_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "state",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_events",
+        "name": "billing_events_order_id_orders_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "order_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "orders",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_manual_grants",
+        "name": "billing_manual_grants_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_manual_grants",
+        "name": "billing_manual_grants_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_order_id_orders_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "order_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "orders",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_prices",
+        "name": "billing_prices_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "coupons_codes_course_id_courses_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_reservations",
+        "name": "coupons_reservations_order_id_orders_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "order_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "orders",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_reservations",
+        "name": "coupons_reservations_code_coupons_codes_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "coupons_codes",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_manual_grants",
+        "name": "billing_manual_grants_pkey",
+        "columns": [
+          "user_id",
+          "course_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_events",
+        "name": "billing_events_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_mail",
+        "name": "billing_mail_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_pkey",
+        "columns": [
+          "order_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_prices",
+        "name": "billing_prices_pkey",
+        "columns": [
+          "course_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "coupons_codes_pkey",
+        "columns": [
+          "code"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_reservations",
+        "name": "coupons_reservations_pkey",
+        "columns": [
+          "order_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_request_key_key",
+        "nameExplicit": false,
+        "columns": [
+          "request_key"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_session_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "session_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_payments",
+        "name": "billing_payments_intent_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "intent_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "billing_prices",
+        "name": "billing_price_amount",
+        "value": "\"amount_minor\" BETWEEN 0 AND 99999999",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "coupon_value",
+        "value": "\"value\">0 and ((\"kind\"='percent' and \"value\"<=100 and \"currency\" is null) or (\"kind\"='fixed' and \"currency\" is not null))",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "coupons_codes",
+        "name": "coupon_limit",
+        "value": "\"max_uses\" is null or \"max_uses\">0",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

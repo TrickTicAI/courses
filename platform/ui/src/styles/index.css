@@ -1,0 +1,15 @@
+/*
+ * The design system's single stylesheet. An app imports this once, from its
+ * global CSS: `@import "@platform/ui/styles.css";`
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/rubik/index.css';
+@import '@fontsource-variable/wix-madefor-text/index.css';
+@import './tokens.css';
+@import './theme.css';
+@import './base.css';
+@import './prose.css';
+
+/* Tailwind scans the design system's own components. */
+@source '../';

@@ -1,0 +1,80 @@
+name: Bug report
+description: Something in TrickTic Courses does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. Do not report security problems here; follow SECURITY.md instead.
+        Leave out real keys, passwords, setup codes, cookies and learners' personal data.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Sign in as an admin
+        2. Open Admin, Courses
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release number (from `config.json` or the Releases page) or the commit you run.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is it installed?
+      options:
+        - With the installer (courses command)
+        - Docker Compose from the repository
+        - Local development (pnpm dev)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Page language
+      options:
+        - English
+        - Hebrew
+        - Both
+        - Not related to a page
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Install, update, backup or restore
+        - Setup wizard or settings
+        - Accounts, sign-in or invitations
+        - Courses, lessons or the lesson player
+        - Quizzes or certificates
+        - Live sessions, announcements or notifications
+        - Payments, coupons, orders or refunds
+        - E-mail
+        - Analytics
+        - Other
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 150 on Windows, Safari on iPhone, ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, request IDs or screenshots
+      description: Error pages show a request ID. Output of `./courses health` or `./courses logs` helps for server problems. Remove secrets first.
+      render: text

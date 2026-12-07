@@ -1,0 +1,212 @@
+/*
+ * Design tokens: the only place literal colours, sizes, radii, shadows and
+ * timings live. Everything else reads these through Tailwind utilities
+ * (bg-surface, text-fg-2, rounded-lg, shadow-float, …) or var(--…).
+ *
+ * The brand block is the default brand (#0f7b6c) as derived by src/lib/brand.ts;
+ * tests/tokens.test.ts fails when the two drift. At run time <BrandStyle> replaces
+ * it with the installation's own colour.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces: neutral canvas and cards; the brand carries the colour. */
+  --canvas: #f8f8f8;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --owner-rail: #0f0f10;
+  --surface-2: #f5f5f5;
+  --surface-3: #e9e9eb;
+  --scrim: rgb(0 0 0 / 0.32);
+  --media: #0f0f10;
+  --on-media: #ffffff;
+
+  /* Lines: hairlines only. */
+  --line: rgb(0 0 0 / 0.08);
+  --line-raised: rgb(0 0 0 / 0.12);
+  --line-strong: #d4d4d4;
+  /* A form control's edge: 3:1 against the surface and the canvas (WCAG 1.4.11). */
+  --line-field: #88888b;
+
+  /* Text: every step passes 4.5:1 on every surface. */
+  --fg: #171717;
+  --fg-2: #525252;
+  --fg-3: #646467;
+
+  /* Brand (default; replaced at run time). */
+  --brand: #0f7b6c;
+  --brand-hover: #006b5e;
+  --brand-press: #005f52;
+  --on-brand: #ffffff;
+  --brand-text: #0f7b6c;
+  --brand-soft: #daf8f1;
+  --on-brand-soft: #0f7b6c;
+  --ring: #0f7b6c;
+  /* The school's own mark keeps the brand colour, also inside the neutral owner workspace
+     (resolved here, on the root, before the workspace swaps --brand for ink). */
+  --school: var(--brand);
+  --on-school: var(--on-brand);
+
+  /* Status: text-level colours and soft fills behind them. */
+  --success: #1b6e3f;
+  --success-soft: #e3f3e8;
+  --warning: #8a5300;
+  --warning-soft: #fcf0d8;
+  --danger: #b42318;
+  --danger-soft: #fdeceb;
+  --info: #1c5bb0;
+  --info-soft: #e6effb;
+  --danger-fill: #c42b1c;
+  --on-danger: #ffffff;
+
+  /* Charts: the first is always the brand. */
+  --chart-1: var(--brand);
+  --chart-2: #b7791f;
+  --chart-3: #5b6fd6;
+  --chart-4: #c2537a;
+  --chart-muted: #d4d4d4;
+
+  /* Light relief for cards and controls; deeper shadows for floating layers. */
+  --shadow-float: 0 8px 24px -6px rgb(0 0 0 / 0.14), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --shadow-overlay: 0 24px 64px -12px rgb(0 0 0 / 0.28), 0 4px 12px -4px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 0 0 1px rgb(0 0 0 / 0.055), 0 3px 7px -3px rgb(35 35 40 / 0.12);
+  --shadow-control: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.08);
+
+  /* A form field's fill (white on light surfaces, a step up in dark). */
+  --field: #ffffff;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #111113;
+  --surface: #17171a;
+  --raised: #1c1c20;
+  --owner-rail: #111113;
+  --surface-2: #1c1c20;
+  --surface-3: #29292e;
+  --scrim: rgb(0 0 0 / 0.55);
+  --line: rgb(255 255 255 / 0.08);
+  --line-raised: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --line-field: #747478;
+  --fg: #f5f5f5;
+  --fg-2: #c9c9cd;
+  --fg-3: #a3a3aa;
+  --brand: #208475;
+  --brand-hover: #007567;
+  --brand-press: #00685b;
+  --on-brand: #ffffff;
+  --brand-text: #49a696;
+  --brand-soft: #0d352f;
+  --on-brand-soft: #49a696;
+  --ring: #208475;
+  --success: #6fcf97;
+  --success-soft: #173323;
+  --warning: #f2b45a;
+  --warning-soft: #3a2a10;
+  --danger: #ff8f84;
+  --danger-soft: #431c19;
+  --info: #8ab8ff;
+  --info-soft: #172b47;
+  --danger-fill: #c42b1c;
+  --on-danger: #ffffff;
+  --chart-2: #e0a542;
+  --chart-3: #8c9cf0;
+  --chart-4: #e489aa;
+  --chart-muted: #57575d;
+  --shadow-float: 0 8px 24px -6px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.04);
+  --shadow-overlay: 0 24px 64px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.05);
+  --shadow-card: 0 0 0 1px var(--line);
+  --shadow-control: 0 0 0 1px rgb(255 255 255 / 0.12), 0 1px 1px rgb(0 0 0 / 0.24);
+  --field: #1c1c20;
+}
+
+/* Following the system theme: the same dark values. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --canvas: #111113;
+    --surface: #17171a;
+    --raised: #1c1c20;
+    --owner-rail: #111113;
+    --surface-2: #1c1c20;
+    --surface-3: #29292e;
+    --scrim: rgb(0 0 0 / 0.55);
+    --line: rgb(255 255 255 / 0.08);
+    --line-raised: rgb(255 255 255 / 0.12);
+    --line-strong: rgb(255 255 255 / 0.16);
+    --line-field: #747478;
+    --fg: #f5f5f5;
+    --fg-2: #c9c9cd;
+    --fg-3: #a3a3aa;
+    --brand: #208475;
+    --brand-hover: #007567;
+    --brand-press: #00685b;
+    --on-brand: #ffffff;
+    --brand-text: #49a696;
+    --brand-soft: #0d352f;
+    --on-brand-soft: #49a696;
+    --ring: #208475;
+    --success: #6fcf97;
+    --success-soft: #173323;
+    --warning: #f2b45a;
+    --warning-soft: #3a2a10;
+    --danger: #ff8f84;
+    --danger-soft: #431c19;
+    --info: #8ab8ff;
+    --info-soft: #172b47;
+    --chart-2: #e0a542;
+    --chart-3: #8c9cf0;
+    --chart-4: #e489aa;
+    --chart-muted: #57575d;
+    --shadow-float: 0 8px 24px -6px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.04);
+    --shadow-overlay: 0 24px 64px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.05);
+    --shadow-card: 0 0 0 1px var(--line);
+    --shadow-control: 0 0 0 1px rgb(255 255 255 / 0.12), 0 1px 1px rgb(0 0 0 / 0.24);
+    --field: #1c1c20;
+  }
+}
+
+:root {
+  /* Derived from the brand by the browser: never set these by hand. */
+  --brand-glow: color-mix(in oklab, var(--brand) 38%, transparent);
+  --brand-wash: color-mix(in oklab, var(--brand-soft) 70%, var(--canvas));
+
+  /* Motion: short and calm; reduced motion turns it off (base.css). */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 360ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout widths. */
+  --page-max: 80rem;
+  --prose-max: 42rem;
+  /* A working page's width: the page width, or the whole work area in the owner's frame. */
+  --work-max: var(--page-max);
+  --sidebar-w: 16rem;
+  --header-h: 4rem;
+  --tabbar-h: 3.625rem;
+}
+
+
+/* Keep the owner workspace neutral, including controls rendered in a portal.
+   A scoped BrandStyle can still supply a creator colour inside a preview. */
+:where([data-slot='admin-shell'], [data-slot='builder'], [data-slot='wizard']),
+body:has(:where([data-slot='admin-shell'], [data-slot='builder'], [data-slot='wizard'])) > [data-base-ui-portal] {
+  --action-fill: var(--fg);
+  --action-hover: var(--fg-2);
+  --action-press: var(--fg);
+  --action-ink: var(--surface);
+  --brand: var(--fg);
+  --brand-hover: var(--fg-2);
+  --brand-press: var(--fg);
+  --on-brand: var(--surface);
+  --brand-text: var(--fg);
+  --brand-soft: var(--surface-2);
+  --on-brand-soft: var(--fg);
+  --brand-wash: var(--surface-2);
+  --ring: var(--fg-2);
+  --chart-1: var(--fg);
+}

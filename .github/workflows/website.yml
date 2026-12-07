@@ -1,0 +1,123 @@
+# Installed as .github/workflows/website.yml by scripts/publish/clean-copy.sh in the public copy;
+# the private repository's own website workflow runs on its self-hosted runners and is not
+# published. GitHub-hosted runners only.
+name: Website
+
+# Builds and checks the project website (website/): docs sync, internal links,
+# axe accessibility (WCAG 2.2 AA) and byte budgets. Deploys to GitHub Pages only
+# from a public repository whose maintainers set the variable COURSES_PAGES=enabled.
+# A private rehearsal of the public copy (COURSES_PUBLIC_CI=rehearsal) runs the checks only.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - website/**
+      - docs/**
+      - README.md
+      - CHANGELOG.md
+      - platform/ui/src/art/**
+      - .github/workflows/website.yml
+  push:
+    branches: [main]
+    paths:
+      - website/**
+      - docs/**
+      - README.md
+      - CHANGELOG.md
+      - platform/ui/src/art/**
+      - .github/workflows/website.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Website checks
+    if: >-
+      github.event.repository.private == false ||
+      vars.COURSES_PUBLIC_CI == 'rehearsal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+      WEBSITE_INSTALL_BROWSER: "1"
+      WEBSITE_BROWSER_DEPS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+      - name: Activate the website's pinned pnpm
+        run: |
+          npm install --prefix "$RUNNER_TEMP/website-tools" --no-audit --no-fund "$(node -p 'require("./website/package.json").packageManager')"
+          echo "$RUNNER_TEMP/website-tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Build and check the website
+        run: website/check.sh
+      - name: Upload external link list and failed-test details
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: website-check-${{ github.run_attempt }}
+          path: |
+            website/dist-reports/
+            website/test-results/
+          if-no-files-found: ignore
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: check
+    # Never runs in the private repository, and only once Pages is deliberately turned on.
+    if: >-
+      github.event.repository.private == false &&
+      vars.COURSES_PAGES == 'enabled' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+      - name: Activate the website's pinned pnpm
+        run: |
+          npm install --prefix "$RUNNER_TEMP/website-tools" --no-audit --no-fund "$(node -p 'require("./website/package.json").packageManager')"
+          echo "$RUNNER_TEMP/website-tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Build for the Pages address
+        working-directory: website
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          SITE_REPO: ${{ github.repository }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: website/dist
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

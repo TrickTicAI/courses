@@ -1,0 +1,73 @@
+---
+title: TrickTic Courses
+description: פלטפורמת קורסים חינמית בקוד פתוח שמריצים על השרת שלכם, בעברית ובאנגלית.
+template: splash
+next: false
+prev: false
+tableOfContents: false
+editUrl: false
+hero:
+  title: מוכרים קורסים מהשרת שלכם
+  tagline: TrickTic Courses היא פלטפורמת קורסים חינמית בקוד פתוח שמתקינים ומריצים בעצמכם, בעברית ובאנגלית, עם תמיכה מלאה מימין לשמאל.
+  actions:
+    - text: להתקנה
+      link: docs/install/with-your-agent/
+      icon: left-arrow
+    - text: צפו ביוטיוב
+      link: https://www.youtube.com/@TrickTicAI
+      variant: secondary
+      icon: external
+      attrs:
+        class: yt-cta
+        rel: me noopener
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import Feature from '../../../components/Feature.astro';
+
+<Screenshot name="home" lang="he" eager alt="דף הבית הציבורי של בית ספר: כותרת עם הסמל של בית הספר, תמונה ראשית וכרטיסי הקורסים." sizes="(min-width: 72rem) 68rem, 96vw" widths={[640, 1024, 1440]} />
+
+## למה להריץ בית ספר משלכם
+
+<div class="home-grid">
+  <Feature art="payments" title="השרת שלכם, חשבון התשלומים שלכם">
+    חינמי ברישיון Apache-2.0. הלומדים משלמים דרך חשבון Stripe או Grow שלכם, והכסף מגיע ישירות אליכם. מחירים חד-פעמיים, חבילות, ועם Stripe גם מנויים ותשלומים. אין עמלת פלטפורמה.
+  </Feature>
+  <Feature art="globe" title="עברית ומימין לשמאל">
+    כל דף, מייל ותעודה עובדים בעברית ובאנגלית, ואפשר לכתוב את תוכן הקורס בשתי השפות.
+  </Feature>
+  <Feature art="launch" title="סוכן ה-AI שלכם מתקין">
+    סוכן הקוד שלכם מריץ פקודה אחת על שרת לינוקס עם Docker. פותחים את הכתובת שהוא מדפיס ומסיימים באשף ההגדרה.
+  </Feature>
+  <Feature art="book" title="קורסים, שיעורים ובחנים">
+    פרקים ושיעורים עם טיוטות ושיעורי טעימה חינמיים, עורך ששומר לבד, וידאו שאתם מעלים או YouTube ו-Vimeo, בחנים וציון עובר.
+  </Feature>
+  <Feature art="certificate" title="תעודות ומפגשים חיים">
+    תעודות PDF עם דף אימות ציבורי, מפגשים חיים עם קובצי יומן ותזכורות, והודעות ללומדים.
+  </Feature>
+  <Feature art="people" title="לומדים ותפקידים">
+    הרשמה לכולם, בהזמנה או לקונים בלבד; תפקידי בעלים, מנהל ולומד; לוח לומד שממשיך מהמקום שבו עצרו.
+  </Feature>
+</div>
+
+## איך זה נראה
+
+<div class="gallery">
+  <Screenshot name="course" lang="he" alt="דף קורס עם התמונה, חלונית הרכישה ותוכן הפרקים." caption="דף קורס" />
+  <Screenshot name="lesson" lang="he" alt="שיעור בנגן השיעורים, עם תוכן הקורס לצדו." caption="נגן השיעורים" />
+  <Screenshot name="learner-dashboard" lang="he" alt="לוח הלומד עם המשך למידה והתקדמות בקורסים." caption="לוח הלומד" />
+  <Screenshot name="owner-courses" lang="he" alt="רשימת הקורסים של הבעלים באזור הניהול." caption="הקורסים שלכם, כבעלים" />
+  <Screenshot name="course-editor" lang="he" alt="עורך הקורס עם פרקים ושיעורים." caption="עורך הקורס" />
+  <Screenshot name="payments" lang="he" alt="הגדרות התשלומים באזור הניהול." caption="תשלומים" />
+  <Screenshot name="wizard-payments" lang="he" alt="שלב התשלומים באשף ההגדרה." caption="אשף ההגדרה" />
+</div>
+
+## איפה הפרויקט עומד
+
+<div class="status">
+
+TrickTic Courses הוא פרויקט צעיר שנבנה בגלוי מאז 2026. התשלומים עוברים דרך חשבון **Stripe** או **Grow** שלכם. המפתחים עדיין לא ניסו אף אחד מהם מול חשבון סוחר אמיתי, ו-**Grow עדיין לא נבדק מול חשבון Grow אמיתי**. אם אתם מהמשתמשים הראשונים, נשמח ש[תדווחו על כל בעיה](https://github.com/TrickTicAI/courses/issues). אין אפליקציה לנייד; בית הספר עובד בדפדפן בטלפון ובמחשב.
+
+</div>
+
+[השוואה לפלטפורמות מתארחות ולפלטפורמות בהתקנה עצמית](compare/), [יומן השינויים](changelog/) ו[כל התיעוד](docs/) (באנגלית).

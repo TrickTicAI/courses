@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Release acquisition from a local bundle with a stub Docker: the classic image store names a
+loaded image by its config digest, the containerd image store by its manifest digest."""
+
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here))
+import release  # noqa: E402
+
+VERSION = (here / "VERSION").read_text().strip()
+CONFIG = "sha256:" + "c" * 64
+MANIFEST = "sha256:" + "a" * 64
+STUB = """#!/bin/sh
+# Stub Docker: amd64 server; "image inspect" knows only $STUB_PRESENT.
+case "$1 $2" in
+  "version --format") echo amd64 ;;
+  "load -i") exit 0 ;;
+  "image inspect") [ "$3" = "$STUB_PRESENT" ] ;;
+  *) echo "unexpected docker $*" >&2; exit 9 ;;
+esac
+"""
+
+
+def bundle(root, pins_manifest):
+    out = root / "bundle"
+    out.mkdir()
+    with zipfile.ZipFile(out / release.BOOTSTRAP, "w") as kit:
+        kit.writestr("__main__.py", "")
+        for name in release.KIT:
+            kit.writestr(name, (here / name).read_bytes())
+    (out / "runtime-amd64.tar.gz").write_bytes(b"not loaded by the stub")
+    data = {
+        "version": VERSION,
+        "images": {"amd64": CONFIG},
+        "registry_digest": None,
+        "keyless_attestation": False,
+        "sha256": {n: release.digest(out / n) for n in (release.BOOTSTRAP, "runtime-amd64.tar.gz")},
+    }
+    if pins_manifest:
+        data["image_manifests"] = {"amd64": MANIFEST}
+    (out / "manifest.json").write_text(json.dumps(data))
+    return out
+
+
+def fetch(root, pins_manifest, present):
+    source = bundle(root, pins_manifest)
+    target = root / "target"
+    target.mkdir()
+    os.environ["STUB_PRESENT"] = present
+    fingerprint = hashlib.sha256((source / "manifest.json").read_bytes()).hexdigest()
+    return release.fetch(VERSION, target, source, fingerprint)
+
+
+def case(pins_manifest, present, expected):
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        try:
+            got = fetch(root, pins_manifest, present)
+        except ValueError as error:
+            got = ValueError(str(error))
+        ok = got == expected if isinstance(expected, str) else isinstance(got, ValueError)
+        label = f"pins manifest={pins_manifest} loaded as {present[:12]}"
+        print(("ok   " if ok else "FAIL ") + label + f" -> {got}")
+        return ok
+
+
+with tempfile.TemporaryDirectory() as bin_dir:
+    stub = Path(bin_dir) / "docker"
+    stub.write_text(STUB)
+    stub.chmod(0o755)
+    os.environ["PATH"] = bin_dir + os.pathsep + os.environ["PATH"]
+    results = [
+        case(False, CONFIG, CONFIG),  # an older release on the classic store
+        case(True, CONFIG, CONFIG),  # a newer release on the classic store
+        case(True, MANIFEST, MANIFEST),  # a newer release on the containerd store
+        case(False, MANIFEST, ValueError),  # an older release on the containerd store
+        case(True, "sha256:" + "f" * 64, ValueError),  # some other image was loaded
+    ]
+sys.exit(0 if all(results) else 1)

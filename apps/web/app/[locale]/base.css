@@ -1,0 +1,5 @@
+/* The design system: tokens, Tailwind, fonts and base styles (docs/design). */
+@import '@platform/ui/styles.css';
+/* Tailwind also scans the modules' screens and the shared frames. */
+@source '../../../../modules';
+@source '../../../../platform/frame';
