@@ -83,4 +83,52 @@ with tempfile.TemporaryDirectory() as bin_dir:
         case(False, MANIFEST, ValueError),  # an older release on the containerd store
         case(True, "sha256:" + "f" * 64, ValueError),  # some other image was loaded
     ]
+
+
+def anonymous_cases():
+    """Without a signed-in GitHub CLI: HTTPS, an optional token for the API only, a clear rate-limit error."""
+    import email.message
+    import io
+    import urllib.error
+
+    seen = []
+
+    def urlopen(request, timeout):
+        seen.append((request.full_url, request.get_header("Authorization")))
+        if "limited" in request.full_url:
+            headers = email.message.Message()
+            headers["x-ratelimit-remaining"] = "0"
+            raise urllib.error.HTTPError(request.full_url, 403, "rate limit exceeded", headers, io.BytesIO())
+        return io.BytesIO(b'{"object": {"type": "tag", "sha": "x"}}')
+
+    real, release.urllib.request.urlopen = release.urllib.request.urlopen, urlopen
+    release.signed_in.cache_clear()
+    path = os.environ["PATH"]
+    os.environ["PATH"] = ""  # no gh
+    try:
+        os.environ["GITHUB_TOKEN"] = "t"
+        release.api("git/ref/tags/v1")
+        release.https("https://github.com/x/y/releases/download/v1/a", "application/octet-stream")
+        del os.environ["GITHUB_TOKEN"]
+        release.api("git/ref/tags/v1")
+        token_ok = seen == [
+            (f"https://api.github.com/repos/{release.REPO}/git/ref/tags/v1", "Bearer t"),
+            ("https://github.com/x/y/releases/download/v1/a", None),
+            (f"https://api.github.com/repos/{release.REPO}/git/ref/tags/v1", None),
+        ]
+        try:
+            release.api("limited")
+            limit_ok = False
+        except RuntimeError as error:
+            limit_ok = "GITHUB_TOKEN" in str(error)
+    finally:
+        os.environ["PATH"] = path
+        release.urllib.request.urlopen = real
+        release.signed_in.cache_clear()
+    print(("ok   " if token_ok else "FAIL ") + "anonymous HTTPS, token sent to the API only")
+    print(("ok   " if limit_ok else "FAIL ") + "rate limit explained")
+    return [token_ok, limit_ok]
+
+
+results += anonymous_cases()
 sys.exit(0 if all(results) else 1)

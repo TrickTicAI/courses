@@ -114,7 +114,7 @@ with `scripts/publish/screenshots.sh`.
 ## Install
 
 You need a Linux server with Docker Engine, Docker Compose v2.24 or newer,
-Python 3.9 or newer and the GitHub CLI signed in. For HTTPS, point a domain
+Python 3.9 or newer and `curl`; no GitHub account is needed. For HTTPS, point a domain
 at the server and open ports 80 and 443. The
 [install guide](docs/install/with-your-agent.md) lists every option.
 
@@ -128,8 +128,14 @@ Give that guide to your AI coding agent on the server, or run it yourself. Set
   : "${COURSES_VERSION:?set COURSES_VERSION to the release number}"
   src=$(mktemp -d)
   trap 'rm -rf -- "$src"' EXIT
-  gh release download "v$COURSES_VERSION" --repo TrickTicAI/courses --pattern courses-installer.pyz --dir "$src"
-  checksum=$(gh release view "v$COURSES_VERSION" --repo TrickTicAI/courses --json assets --jq '.assets[] | select(.name=="courses-installer.pyz") | .digest')
+  if gh auth status >/dev/null 2>&1; then
+    gh release download "v$COURSES_VERSION" --repo TrickTicAI/courses --pattern courses-installer.pyz --dir "$src"
+    checksum=$(gh release view "v$COURSES_VERSION" --repo TrickTicAI/courses --json assets --jq '.assets[] | select(.name=="courses-installer.pyz") | .digest')
+  else
+    curl -fsSL --proto =https -o "$src/courses-installer.pyz" "https://github.com/TrickTicAI/courses/releases/download/v$COURSES_VERSION/courses-installer.pyz"
+    checksum=$(curl -fsSL --proto =https "https://api.github.com/repos/TrickTicAI/courses/releases/tags/v$COURSES_VERSION" |
+      python3 -c 'import json, sys; print(next(a["digest"] for a in json.load(sys.stdin)["assets"] if a["name"] == "courses-installer.pyz"))')
+  fi
   ( cd "$src" && printf '%s  courses-installer.pyz\n' "${checksum#sha256:}" | sha256sum --check --status )
   python3 "$src/courses-installer.pyz" install --version "$COURSES_VERSION"
 )

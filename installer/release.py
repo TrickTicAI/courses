@@ -1,4 +1,9 @@
-"""Acquire verified release assets using the private repository as the trust root."""
+"""Acquire verified release assets, with the repository's signed release tag as the trust root.
+
+A signed-in GitHub CLI is used when present (it is required while the repository is private and
+also verifies the release's keyless attestation); without it, a public repository's release is
+read over HTTPS from GitHub. Either way every file is checked against the manifest digest that
+the annotated release tag pins."""
 
 import hashlib
 import json
@@ -7,7 +12,10 @@ import re
 import shutil
 import subprocess as sp
 import tempfile
+import urllib.error
+import urllib.request
 import zipfile
+from functools import cache
 
 REPO = "TrickTicAI/courses"
 VERSION = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[a-z0-9]+(?:\.[a-z0-9]+)*)?")
@@ -29,8 +37,59 @@ def atomic(path, data):
     os.replace(f.name, path)
 
 
+@cache
+def signed_in():
+    """Whether a GitHub CLI is installed and signed in."""
+    if not shutil.which("gh"):
+        return False
+    return sp.run(["gh", "auth", "status"], stdout=sp.DEVNULL, stderr=sp.DEVNULL).returncode == 0
+
+
+def https(url, accept="application/vnd.github+json"):
+    headers = {"Accept": accept, "User-Agent": "courses-installer"}
+    # Optional: a token only raises GitHub's limit of 60 anonymous API requests an hour per address.
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        headers["Authorization"] = "Bearer " + token
+    try:
+        return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60)
+    except urllib.error.HTTPError as error:
+        if error.code in (403, 429) and error.headers.get("x-ratelimit-remaining") == "0":
+            raise RuntimeError(
+                "GitHub's hourly limit for anonymous requests from this address is used up."
+                " Try again within the hour, or set GITHUB_TOKEN to any GitHub token."
+            ) from None
+        raise
+
+
 def api(path):
-    return json.loads(sp.check_output(["gh", "api", f"repos/{REPO}/{path}"]))
+    if signed_in():
+        return json.loads(sp.check_output(["gh", "api", f"repos/{REPO}/{path}"]))
+    with https(f"https://api.github.com/repos/{REPO}/{path}") as response:
+        return json.loads(response.read())
+
+
+def download(version, target, names):
+    if signed_in():
+        sp.run(
+            [
+                "gh",
+                "release",
+                "download",
+                "v" + version,
+                "--repo",
+                REPO,
+                "--dir",
+                str(target),
+                *[arg for name in names for arg in ("--pattern", name)],
+            ],
+            check=True,
+        )
+        return
+    for name in names:
+        url = f"https://github.com/{REPO}/releases/download/v{version}/{name}"
+        with https(url, "application/octet-stream") as response, (target / name).open("wb") as file:
+            shutil.copyfileobj(response, file, 1024 * 1024)
 
 
 def manifest_digest(version):
@@ -50,7 +109,7 @@ def manifest_digest(version):
 
 
 def fetch(version, target, bundle=None, fingerprint=None):
-    """Acquire the release through repository access controls and check it before loading."""
+    """Acquire the release and check it against the tag-pinned manifest before loading."""
     arch = sp.check_output(["docker", "version", "--format", "{{.Server.Arch}}"], text=True).strip()
     if arch not in ("amd64", "arm64"):
         raise ValueError("The Docker server must run Linux amd64 or arm64.")
@@ -61,27 +120,20 @@ def fetch(version, target, bundle=None, fingerprint=None):
             shutil.copyfile(bundle / name, target / name)
     else:
         fingerprint = manifest_digest(version)
-        sp.run(
-            [
-                "gh",
-                "release",
-                "download",
-                "v" + version,
-                "--repo",
-                REPO,
-                "--dir",
-                str(target),
-                *[arg for name in names for arg in ("--pattern", name)],
-            ],
-            check=True,
-        )
+        download(version, target, names)
     manifest_file = target / "manifest.json"
     if digest(manifest_file) != fingerprint:
         raise ValueError("Release manifest differs from the trusted digest.")
     manifest = json.loads(manifest_file.read_bytes())
     if manifest["version"] != version:
         raise ValueError("Release version mismatch.")
-    if manifest["keyless_attestation"]:
+    if manifest["keyless_attestation"] and not signed_in():
+        print(
+            "Release files checked against the digests its tag pins. Sign in the GitHub CLI"
+            " (gh auth login) to also verify the release's signed build record.",
+            flush=True,
+        )
+    elif manifest["keyless_attestation"]:
         sp.run(
             [
                 "gh",

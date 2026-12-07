@@ -10,9 +10,11 @@ browser.
 
 - A Linux server (amd64 or arm64) with Docker Engine and Docker Compose v2.24
   or newer. The user who installs needs Docker access.
-- Python 3.9 or newer.
-- A recent [GitHub CLI](https://cli.github.com/) (`gh`), signed in with
-  `gh auth login`. The installer uses it to download and verify the release.
+- Python 3.9 or newer and `curl`.
+- Optional: a recent [GitHub CLI](https://cli.github.com/) (`gh`), signed in
+  with `gh auth login`. Without it the release is downloaded over HTTPS and
+  every file is checked against the digests the release tag pins; with it the
+  installer also verifies the release's signed build record.
 - For HTTPS: a domain name whose DNS points to the server, and ports 80 and 443
   open. Without a domain, the school listens on the server's loopback address.
 
@@ -43,8 +45,14 @@ release manifest and the image digests before it loads the pre-built image.
   : "${COURSES_VERSION:?set COURSES_VERSION to the release number}"
   src=$(mktemp -d)
   trap 'rm -rf -- "$src"' EXIT
-  gh release download "v$COURSES_VERSION" --repo TrickTicAI/courses --pattern courses-installer.pyz --dir "$src"
-  checksum=$(gh release view "v$COURSES_VERSION" --repo TrickTicAI/courses --json assets --jq '.assets[] | select(.name=="courses-installer.pyz") | .digest')
+  if gh auth status >/dev/null 2>&1; then
+    gh release download "v$COURSES_VERSION" --repo TrickTicAI/courses --pattern courses-installer.pyz --dir "$src"
+    checksum=$(gh release view "v$COURSES_VERSION" --repo TrickTicAI/courses --json assets --jq '.assets[] | select(.name=="courses-installer.pyz") | .digest')
+  else
+    curl -fsSL --proto =https -o "$src/courses-installer.pyz" "https://github.com/TrickTicAI/courses/releases/download/v$COURSES_VERSION/courses-installer.pyz"
+    checksum=$(curl -fsSL --proto =https "https://api.github.com/repos/TrickTicAI/courses/releases/tags/v$COURSES_VERSION" |
+      python3 -c 'import json, sys; print(next(a["digest"] for a in json.load(sys.stdin)["assets"] if a["name"] == "courses-installer.pyz"))')
+  fi
   ( cd "$src" && printf '%s  courses-installer.pyz\n' "${checksum#sha256:}" | sha256sum --check --status )
   python3 "$src/courses-installer.pyz" install --version "$COURSES_VERSION"
 )

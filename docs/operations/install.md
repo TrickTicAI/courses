@@ -51,7 +51,7 @@ Run `./courses restore /absolute/path/to/backup`. Courses verifies the local med
 
 ## Move to a server or change domain
 
-1. Prepare Docker, Python and a signed-in GitHub CLI at the destination. Back up the source and transfer the **whole backup directory** over an authenticated private channel.
+1. Prepare Docker, Python and `curl` (or a signed-in GitHub CLI) at the destination. Back up the source and transfer the **whole backup directory** over an authenticated private channel.
 2. Install the backed-up version into a new owner-only directory with the destination address. For a domain use `COURSES_DOMAIN` and a bind address reachable by the reverse proxy's certificate authority. Caddy serves HTTP on port 80 and HTTPS on port 443 and renews certificates. Its state lives in its own named volume.
 3. Restore the transferred backup into the new install. Local files travel inside the backup. For S3, restore the matching objects and give the destination server private access to the configured endpoint and bucket. Open a paid lesson, play it through a segment change, and download a known attachment as an enrolled learner. Test health and inspect a known course before directing users to the destination. During final cutover, prevent new writes to the old site and take the final backup.
 4. To change domain on the same machine, make the backup, run `./courses stop` in the old installation to release its ports, then install in a separate directory with the new domain and restore. The old volume remains available if the cutover fails. Run its original install command to start it again after stopping the new stack.
@@ -61,7 +61,7 @@ Run `./courses restore /absolute/path/to/backup`. Courses verifies the local med
 
 | Symptom | Check |
 | --- | --- |
-| Release download fails | Check that `gh auth status` succeeds and that the version exists on the Releases page. |
+| Release download fails | Check that the server reaches `github.com` and `api.github.com` over HTTPS (and, if the GitHub CLI is installed, that `gh auth status` succeeds) and that the version exists on the Releases page. |
 | Address already used | Choose a free port for private HTTP. On a domain server make ports 80 and 443 available to Caddy. |
 | Setup rejects the code | Confirm the installation address and any locked owner email. An already claimed site uses ordinary sign-in. Rerunning the installer preserves the original setup code. |
 | Worker or app unhealthy | Run the health and logs commands. Check the database, migration result, worker heartbeat and disk space. A recent error keeps the check red for the five-minute log window. |

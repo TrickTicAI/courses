@@ -124,7 +124,8 @@ def origin(cfg):
 
 
 def prereqs(online):
-    for binary in ["docker"] + (["gh"] if online else []):
+    # The GitHub CLI is optional: release.py reads a public repository's release over HTTPS.
+    for binary in ["docker"]:
         if not shutil.which(binary):
             raise FileNotFoundError(f"Missing required tool: {binary}")
     release = sp.check_output(["docker", "compose", "version", "--short"], text=True).strip()

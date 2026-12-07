@@ -10,6 +10,17 @@ When a release is cut, the heading becomes the version and date.
 
 ## Unreleased
 
+## 0.1.1 (2026-12-08)
+
+### Changed
+
+- **Install without a GitHub account.** The installer and the install command
+  in the README download the release over HTTPS when the GitHub CLI is not
+  signed in, and check every file against the digests the signed release tag
+  pins. With a signed-in GitHub CLI the installer also verifies the release's
+  signed build record, as before. Set `GITHUB_TOKEN` if GitHub's hourly limit
+  for anonymous requests is reached.
+
 ## 0.1.0 (2026-12-07)
 
 The first public release.
