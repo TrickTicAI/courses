@@ -24,8 +24,10 @@ if gh release view "$tag" --repo "$repo" --json isDraft >/dev/null 2>&1; then
 else
   gh release create "$tag" --repo "$repo" --target "$head" --draft --title "Courses $tag" --notes-file "$out/notes.md"
 fi
+# Checksums of the release files, so the install command needs no GitHub API request.
+( cd "$out" && sha256sum courses-installer.pyz manifest.json courses.oci.tar runtime-amd64.tar.gz runtime-arm64.tar.gz > SHA256SUMS )
 # Upload explicitly approved files only.
-gh release upload "$tag" --repo "$repo" --clobber "$out"/{courses-installer.pyz,manifest.json,courses.oci.tar,runtime-amd64.tar.gz,runtime-arm64.tar.gz}
+gh release upload "$tag" --repo "$repo" --clobber "$out"/{courses-installer.pyz,manifest.json,courses.oci.tar,runtime-amd64.tar.gz,runtime-arm64.tar.gz,SHA256SUMS}
 if existing=$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha 2>/dev/null); then
   [[ $(gh api "repos/$repo/git/tags/$existing" --jq .message) == "$message" ]]
   [[ $(gh api "repos/$repo/git/tags/$existing" --jq .object.sha) == "$head" ]]

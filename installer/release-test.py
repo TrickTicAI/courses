@@ -130,5 +130,42 @@ def anonymous_cases():
     return [token_ok, limit_ok]
 
 
+
+
+def git_tag_case():
+    """Without a signed-in GitHub CLI but with git: the pinned digest comes from the annotated tag, no API."""
+    import subprocess
+
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp) / "repo"
+        run = lambda *a: subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True)  # noqa: E731
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        run("-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "--allow-empty", "-m", "x")
+        run("-c", "user.name=t", "-c", "user.email=t@example.test", "tag", "-a", "v9.9.9", "-m", "Courses v9.9.9\nmanifest-sha256 " + "b" * 64)
+        run("tag", "v9.9.8")  # lightweight: pins nothing
+        api_calls = []
+        real_api, release.api = release.api, lambda path: api_calls.append(path)
+        real_url, release.GIT_URL = release.GIT_URL, "file://" + str(repo) + "{}"
+        real_repo, release.REPO = release.REPO, ""
+        release.signed_in.cache_clear()
+        path = os.environ["PATH"]
+        os.environ["PATH"] = os.pathsep.join(d for d in path.split(os.pathsep) if not (Path(d) / "gh").exists())
+        try:
+            pinned = release.manifest_digest("9.9.9") == "b" * 64
+            try:
+                release.manifest_digest("9.9.8")
+                light = False
+            except ValueError:
+                light = True
+        finally:
+            os.environ["PATH"] = path
+            release.api, release.GIT_URL, release.REPO = real_api, real_url, real_repo
+            release.signed_in.cache_clear()
+    ok = pinned and light and not api_calls
+    print(("ok   " if ok else "FAIL ") + "tag digest read with git, no API request; a lightweight tag is refused")
+    return [ok]
+
+
 results += anonymous_cases()
+results += git_tag_case()
 sys.exit(0 if all(results) else 1)

@@ -483,8 +483,17 @@ def main():
         p = subs.add_parser(name)
         p.add_argument("--install-dir", default=os.getenv("COURSES_INSTALL_DIR"))
         if name in ("install", "update", "restore", "restore-offsite"):
-            p.add_argument("--bundle", default=os.getenv("COURSES_BUNDLE"), type=Path)
-            p.add_argument("--fingerprint", default=os.getenv("COURSES_MANIFEST_SHA256"))
+            p.add_argument(
+                "--bundle",
+                default=os.getenv("COURSES_BUNDLE"),
+                type=Path,
+                help="install from a directory holding the release files instead of downloading them (for testing)",
+            )
+            p.add_argument(
+                "--fingerprint",
+                default=os.getenv("COURSES_MANIFEST_SHA256"),
+                help="the manifest.json SHA-256 to trust with --bundle",
+            )
         if name in ("install", "update"):
             p.add_argument("--version", default=os.getenv("COURSES_VERSION"))
         if name == "install":
@@ -557,6 +566,6 @@ if __name__ == "__main__":
     except Unhealthy as e:
         print(str(e), file=sys.stderr)
         sys.exit(5)
-    except (sp.CalledProcessError, OSError) as e:
+    except (sp.CalledProcessError, OSError, RuntimeError) as e:
         print(f"Operation failed: {e}", file=sys.stderr)
         sys.exit(4)

@@ -19,6 +19,7 @@ from functools import cache
 
 REPO = "TrickTicAI/courses"
 VERSION = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[a-z0-9]+(?:\.[a-z0-9]+)*)?")
+GIT_URL = "https://github.com/{}.git"
 BOOTSTRAP = "courses-installer.pyz"
 KIT = ("courses", "release.py", "compose.yaml", "plain.yaml", "https.yaml", "VERSION")
 
@@ -92,15 +93,35 @@ def download(version, target, names):
             shutil.copyfileobj(response, file, 1024 * 1024)
 
 
+def tag_message(version):
+    """The annotated release tag's message: through git over HTTPS when git is installed and the
+    GitHub CLI is not signed in (no API request, so no anonymous rate limit), else the API."""
+    if signed_in() or not shutil.which("git"):
+        ref = api(f"git/ref/tags/v{version}")["object"]
+        return api(f"git/tags/{ref['sha']}")["message"] if ref["type"] == "tag" else ""
+    tag = f"refs/tags/v{version}"
+    with tempfile.TemporaryDirectory() as tmp:
+        git = ["git", "-c", "init.defaultBranch=main", "-C", tmp]
+        sp.run(git + ["init", "-q", "--bare"], check=True)
+        sp.run(
+            git + ["fetch", "-q", "--depth=1", "--filter=tree:0", GIT_URL.format(REPO), f"{tag}:{tag}"],
+            check=True,
+            stdin=sp.DEVNULL,
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+        )
+        if sp.check_output(git + ["cat-file", "-t", tag], text=True).strip() != "tag":
+            return ""
+        return sp.check_output(git + ["cat-file", "tag", tag], text=True).split("\n\n", 1)[1]
+
+
 def manifest_digest(version):
-    ref = api(f"git/ref/tags/v{version}")["object"]
-    if ref["type"] == "tag":
-        tag = api(f"git/tags/{ref['sha']}")
-        match = re.search(r"^manifest-sha256 ([0-9a-f]{64})$", tag["message"], re.M)
+    message = tag_message(version)
+    if message:
+        match = re.search(r"^manifest-sha256 ([0-9a-f]{64})$", message, re.M)
         if match:
             return match[1]
     # The first internal platform baseline predates the annotated release format.
-    if version == "0.0.1-baseline.1" and ref["sha"] == "fe0bae86c42a51f1499ea138f8e8451dd30e6b7f":
+    if version == "0.0.1-baseline.1" and api(f"git/ref/tags/v{version}")["object"]["sha"] == "fe0bae86c42a51f1499ea138f8e8451dd30e6b7f":
         metadata = api(f"releases/tags/v{version}")
         for asset in metadata["assets"]:
             if asset["name"] == "manifest.json" and asset.get("digest"):

@@ -62,6 +62,7 @@ Run `./courses restore /absolute/path/to/backup`. Courses verifies the local med
 | Symptom | Check |
 | --- | --- |
 | Release download fails | Check that the server reaches `github.com` and `api.github.com` over HTTPS (and, if the GitHub CLI is installed, that `gh auth status` succeeds) and that the version exists on the Releases page. |
+| "GitHub's hourly limit for anonymous requests … is used up" | Install `git` and run the command again (the installer then reads the release tag without the API), wait up to an hour, or set `GITHUB_TOKEN` to any GitHub token. |
 | Address already used | Choose a free port for private HTTP. On a domain server make ports 80 and 443 available to Caddy. |
 | Setup rejects the code | Confirm the installation address and any locked owner email. An already claimed site uses ordinary sign-in. Rerunning the installer preserves the original setup code. |
 | Worker or app unhealthy | Run the health and logs commands. Check the database, migration result, worker heartbeat and disk space. A recent error keeps the check red for the five-minute log window. |

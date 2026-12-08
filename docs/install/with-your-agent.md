@@ -10,7 +10,8 @@ browser.
 
 - A Linux server (amd64 or arm64) with Docker Engine and Docker Compose v2.24
   or newer. The user who installs needs Docker access.
-- Python 3.9 or newer and `curl`.
+- Python 3.9 or newer, `curl` and, recommended, `git` (the installer reads the
+  release tag with it instead of GitHub's rate-limited API).
 - Optional: a recent [GitHub CLI](https://cli.github.com/) (`gh`), signed in
   with `gh auth login`. Without it the release is downloaded over HTTPS and
   every file is checked against the digests the release tag pins; with it the
@@ -24,11 +25,12 @@ Set these environment variables before running the command:
 
 | Variable | Meaning |
 | --- | --- |
-| `COURSES_VERSION` | Required. The exact release number from the [Releases page](https://github.com/TrickTicAI/courses/releases), without the leading `v`. |
+| `COURSES_VERSION` | Required. The exact release number from the [Releases page](https://github.com/TrickTicAI/courses/releases), without the leading `v` (release "Courses v0.1.2" is `0.1.2`). To use the latest release: `COURSES_VERSION=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/TrickTicAI/courses/releases/latest \| sed 's#.*/v##')`. |
 | `COURSES_DOMAIN` | A domain name for automatic HTTPS (for example `courses.example.com`). |
 | `COURSES_INSTALL_DIR` | An absolute install directory. The default is `$HOME/tricktic-courses`. An existing directory must belong to you and have mode 0700. |
 | `COURSES_OWNER_EMAIL` | Locks the setup wizard to this owner e-mail address. |
-| `COURSES_BIND_ADDRESS`, `COURSES_PORT` | Address and port for a plain HTTP service without a domain. The address must be loopback or private (LAN or tailnet); the default is `127.0.0.1`. |
+| `COURSES_BIND_ADDRESS`, `COURSES_PORT` | Address and port for a plain HTTP service without a domain. The address must be loopback or private (LAN or tailnet). The defaults are `127.0.0.1` and `3000`, so the setup address is `http://127.0.0.1:3000/en/setup`. |
+| `GITHUB_TOKEN` | Optional, rarely needed. Without `git` on the server, the installer asks GitHub's API for the release tag, which allows 60 anonymous requests an hour per address; any GitHub token raises that limit. |
 
 Each variable also has a flag on `install`, for example `--domain`,
 `--bind-address`, `--port`, `--install-dir` and `--owner-email`.
@@ -49,9 +51,10 @@ release manifest and the image digests before it loads the pre-built image.
     gh release download "v$COURSES_VERSION" --repo TrickTicAI/courses --pattern courses-installer.pyz --dir "$src"
     checksum=$(gh release view "v$COURSES_VERSION" --repo TrickTicAI/courses --json assets --jq '.assets[] | select(.name=="courses-installer.pyz") | .digest')
   else
-    curl -fsSL --proto =https -o "$src/courses-installer.pyz" "https://github.com/TrickTicAI/courses/releases/download/v$COURSES_VERSION/courses-installer.pyz"
-    checksum=$(curl -fsSL --proto =https "https://api.github.com/repos/TrickTicAI/courses/releases/tags/v$COURSES_VERSION" |
-      python3 -c 'import json, sys; print(next(a["digest"] for a in json.load(sys.stdin)["assets"] if a["name"] == "courses-installer.pyz"))')
+    for file in courses-installer.pyz SHA256SUMS; do
+      curl -fsSL --proto =https -o "$src/$file" "https://github.com/TrickTicAI/courses/releases/download/v$COURSES_VERSION/$file"
+    done
+    checksum=$(awk '$2 == "courses-installer.pyz" {print $1}' "$src/SHA256SUMS")
   fi
   ( cd "$src" && printf '%s  courses-installer.pyz\n' "${checksum#sha256:}" | sha256sum --check --status )
   python3 "$src/courses-installer.pyz" install --version "$COURSES_VERSION"

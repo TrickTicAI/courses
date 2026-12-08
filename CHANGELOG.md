@@ -10,6 +10,23 @@ When a release is cut, the heading becomes the version and date.
 
 ## Unreleased
 
+## 0.1.2 (2026-12-08)
+
+### Changed
+
+- **Installing no longer depends on GitHub's API limit.** Each release now
+  carries a `SHA256SUMS` file, so the install command checks the installer
+  without an API request, and the installer reads the signed release tag
+  with `git` when it is installed. Without `git`, it still uses the API
+  (60 anonymous requests an hour per address; `GITHUB_TOKEN` raises it).
+  The install command without a signed-in GitHub CLI needs release 0.1.2 or
+  newer.
+- **Plain error messages** instead of Python tracebacks when a download
+  fails or the API limit is reached.
+- **Install guide:** how to find the latest version number, the default
+  address and port (`127.0.0.1:3000`), `GITHUB_TOKEN`, help for `--bundle`
+  and `--fingerprint`, and a troubleshooting row for GitHub's limit.
+
 ## 0.1.1 (2026-12-08)
 
 ### Changed
